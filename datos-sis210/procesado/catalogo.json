@@ -1,0 +1,1863 @@
+{
+  "fichas": [
+    {
+      "id_ficha": "arquitectura-01",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "principal",
+      "titulo": "Catedral de Puno",
+      "descripcion": "Entre los relieves de granito aparecen picaflores, pumas y flores del altiplano. Los canteros colocaron estos motivos junto a columnas en espiral. Busca la sirena entre las vistas de detalle y compárala con la escala de las torres.",
+      "pregunta": "¿Qué detalles andinos hay en la fachada?",
+      "contexto": "Simón de Asto concluyó la fachada principal entre 1750 y 1757. Las intervenciones posteriores también cambiaron la distribución interior del templo.",
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": "catedral",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-05",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "complemento",
+      "titulo": "La sirena del charango",
+      "descripcion": "Entre las tallas de la portada, busca las manos de la sirena. Una sostiene el mástil y la otra alcanza las cuerdas. El encuadre hace visible un detalle diminuto en la fachada.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-12",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "complemento",
+      "titulo": "El retablo",
+      "descripcion": "Desde la nave, las columnas y hornacinas guían la vista hacia el centro. Compara el dorado con la piedra de la portada exterior.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-02",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "complemento",
+      "titulo": "Campana",
+      "descripcion": "El badajo golpea la pared interior. En el visor puedes inclinar la pieza y mirar la boca desde abajo.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": "campana",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-03",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "complemento",
+      "titulo": "Relieve floral",
+      "descripcion": "Sigue el ritmo de los pétalos desde el centro hacia el borde. Es un ejercicio de simetría radial inspirado en la ornamentación de la portada.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": "flor",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-04",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-01",
+      "tipo": "complemento",
+      "titulo": "Aldaba",
+      "descripcion": "La anilla articulada de una puerta golpea una placa fija. Mira la unión entre las dos piezas.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/catedral",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408",
+      "modelo": "aldaba",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-06",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-06",
+      "tipo": "principal",
+      "titulo": "Arco Deustua",
+      "descripcion": "El arco lleva el año 1847 en la parte superior. Las medias glorietas laterales indican 1849. Al mirar el conjunto puedes reconocer dos momentos de una misma obra.",
+      "pregunta": "¿Por qué aparecen dos fechas?",
+      "contexto": "La piedra procedía de las canteras de Vilque. Los arrieros aprovecharon sus viajes de regreso a Puno para transportar los bloques.",
+      "ruta": "arquitectura/arco",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954",
+      "modelo": "arco",
+      "modelo_alternativo": null,
+      "nota": "El estudio se centra en el paso de piedra y sus dos caras. Las galerías laterales están representadas solo en parte."
+    },
+    {
+      "id_ficha": "arquitectura-14",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-06",
+      "tipo": "complemento",
+      "titulo": "El arco y la calle",
+      "descripcion": "El paso abierto en el muro enmarca la calle. Mira cómo cambian las proporciones al alejarte del monumento.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/arco",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-15",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-06",
+      "tipo": "complemento",
+      "titulo": "La otra cara",
+      "descripcion": "En el reverso se aprecia la relación entre el cuerpo central, los pilares laterales y la escalinata.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/arco",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-09",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-06",
+      "tipo": "complemento",
+      "titulo": "Dovela con flor",
+      "descripcion": "Las dovelas son las piezas que siguen la curva de un arco. En este estudio el frente lleva un motivo floral.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/arco",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954",
+      "modelo": "dovela",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-10",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-06",
+      "tipo": "complemento",
+      "titulo": "La clave del arco",
+      "descripcion": "Localiza la pieza central en lo alto de la curva. El modelo separa los bloques para mostrar su forma de cuña.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/arco",
+      "fuente_parada": "MINCETUR",
+      "url_fuente": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954",
+      "modelo": "clave",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-07",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-07",
+      "tipo": "principal",
+      "titulo": "Balcón del Conde de Lemos",
+      "descripcion": "En la esquina de los jirones Deustua y Conde de Lemos. En la fotografía completa puedes ver ambos lados a la vez. La continuidad de la madera permite reconocer la esquina incluso desde abajo.",
+      "pregunta": "¿Dónde se cruzan las dos fachadas?",
+      "contexto": "La casa se construyó en la primera mitad del siglo XVII. Según la reseña de PROMPERÚ, en ella se alojó el virrey conde de Lemos.",
+      "ruta": "arquitectura/lemos",
+      "fuente_parada": "PROMPERÚ",
+      "url_fuente": "https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos",
+      "modelo": "lemos",
+      "modelo_alternativo": null,
+      "nota": "La maqueta muestra un corte de las dos fachadas que se unen en la esquina. El interior de la casa queda fuera del estudio."
+    },
+    {
+      "id_ficha": "arquitectura-16",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-07",
+      "tipo": "complemento",
+      "titulo": "A la vuelta de la esquina",
+      "descripcion": "La casa forma parte de una calle estrecha. Desde la vereda se aprecia cuánto sobresale el balcón por encima del peatón.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/lemos",
+      "fuente_parada": "PROMPERÚ",
+      "url_fuente": "https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-17",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-07",
+      "tipo": "complemento",
+      "titulo": "La casa completa",
+      "descripcion": "Mira dónde cambia la dirección de los muros y cómo el cuerpo del balcón envuelve la esquina.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/lemos",
+      "fuente_parada": "PROMPERÚ",
+      "url_fuente": "https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-11",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-07",
+      "tipo": "complemento",
+      "titulo": "Celosía de madera",
+      "descripcion": "Inclina el enrejado para observar cómo las varillas ocultan y revelan lo que queda detrás.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/lemos",
+      "fuente_parada": "PROMPERÚ",
+      "url_fuente": "https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos",
+      "modelo": "celosia",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arquitectura-08",
+      "id_sala": "arquitectura",
+      "id_parada": "arquitectura-07",
+      "tipo": "complemento",
+      "titulo": "Aldaba de la casa",
+      "descripcion": "Una anilla, un soporte y una superficie de impacto. Observa la sombra que proyecta el aro sobre la madera.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arquitectura/lemos",
+      "fuente_parada": "PROMPERÚ",
+      "url_fuente": "https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos",
+      "modelo": "aldaba",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arqueologia-01",
+      "id_sala": "arqueologia",
+      "id_parada": "arqueologia-01",
+      "tipo": "principal",
+      "titulo": "Chullpa de Sillustani",
+      "descripcion": "Las chullpas eran construcciones funerarias. En Sillustani se hallaron restos de personajes de alto rango, entre ellos sacerdotes y gobernantes. El conjunto se extiende junto a la laguna Umayo.",
+      "pregunta": "¿Qué protegían estas torres?",
+      "contexto": "Las otras vistas permiten comparar la torre con los restos de otras construcciones del mismo paisaje funerario.",
+      "ruta": "arqueologia/sillustani",
+      "fuente_parada": "Film in Peru · PROMPERÚ",
+      "url_fuente": "https://filminperu.peru.info/es-pe/locaciones/chullpas-de-sillustani",
+      "modelo": "chullpa",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arqueologia-04",
+      "id_sala": "arqueologia",
+      "id_parada": "arqueologia-01",
+      "tipo": "complemento",
+      "titulo": "La lagartija",
+      "descripcion": "Busca la figura de perfil en la piedra. La luz lateral y la sombra bajo el cuerpo revelan la talla.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arqueologia/sillustani",
+      "fuente_parada": "Film in Peru · PROMPERÚ",
+      "url_fuente": "https://filminperu.peru.info/es-pe/locaciones/chullpas-de-sillustani",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arqueologia-05",
+      "id_sala": "arqueologia",
+      "id_parada": "arqueologia-01",
+      "tipo": "complemento",
+      "titulo": "Junto a la laguna",
+      "descripcion": "En esta torre parcialmente abierta se ven las diferencias entre la cara exterior y el núcleo de la construcción.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arqueologia/sillustani",
+      "fuente_parada": "Film in Peru · PROMPERÚ",
+      "url_fuente": "https://filminperu.peru.info/es-pe/locaciones/chullpas-de-sillustani",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arqueologia-02",
+      "id_sala": "arqueologia",
+      "id_parada": "arqueologia-01",
+      "tipo": "complemento",
+      "titulo": "Hiladas de piedra",
+      "descripcion": "Una hilada es una fila de bloques. En el modelo puedes comprobar cómo cambia la posición de las juntas de una fila a otra.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arqueologia/sillustani",
+      "fuente_parada": "Film in Peru · PROMPERÚ",
+      "url_fuente": "https://filminperu.peru.info/es-pe/locaciones/chullpas-de-sillustani",
+      "modelo": "hiladas",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "arqueologia-03",
+      "id_sala": "arqueologia",
+      "id_parada": "arqueologia-01",
+      "tipo": "complemento",
+      "titulo": "Umbral de piedra",
+      "descripcion": "La losa horizontal descansa en dos apoyos. Gira el estudio para observar cómo queda libre el espacio inferior.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "arqueologia/sillustani",
+      "fuente_parada": "Film in Peru · PROMPERÚ",
+      "url_fuente": "https://filminperu.peru.info/es-pe/locaciones/chullpas-de-sillustani",
+      "modelo": "umbral",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "lago-01",
+      "id_sala": "lago",
+      "id_parada": "lago-01",
+      "tipo": "principal",
+      "titulo": "Islas de los Uros",
+      "descripcion": "La totora. Observa cómo los tallos se reúnen en haces para dar forma a la embarcación. Las familias uro de la bahía de Puno también la emplean para construir las islas flotantes.",
+      "pregunta": "¿Qué une la balsa con las islas?",
+      "contexto": "La pesca y la caza de aves formaron parte de la vida de los antiguos uros. El conocimiento de la totora permitió aprovechar el entorno lacustre también como espacio para vivir.",
+      "ruta": "lago/uros",
+      "fuente_parada": "Ministerio de Cultura · BDPI",
+      "url_fuente": "https://bdpi.cultura.gob.pe/pueblos/uro",
+      "modelo": "isla_uros",
+      "modelo_alternativo": "balsa",
+      "nota": "La distribución de las viviendas es interpretativa. En 3D puedes alternar entre la isla con una embarcación turística amarilla y el estudio de una balsa de totora natural."
+    },
+    {
+      "id_ficha": "lago-04",
+      "id_sala": "lago",
+      "id_parada": "lago-01",
+      "tipo": "complemento",
+      "titulo": "En los canales",
+      "descripcion": "Las embarcaciones se agrupan junto a las islas. Sigue el reflejo de sus extremos curvados sobre el agua.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "lago/uros",
+      "fuente_parada": "Ministerio de Cultura · BDPI",
+      "url_fuente": "https://bdpi.cultura.gob.pe/pueblos/uro",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "lago-05",
+      "id_sala": "lago",
+      "id_parada": "lago-01",
+      "tipo": "complemento",
+      "titulo": "La bahía de Puno",
+      "descripcion": "Mira la franja de vegetación entre el observador y la ciudad. El lago, las orillas y las viviendas comparten el mismo horizonte.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "lago/uros",
+      "fuente_parada": "Ministerio de Cultura · BDPI",
+      "url_fuente": "https://bdpi.cultura.gob.pe/pueblos/uro",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "lago-02",
+      "id_sala": "lago",
+      "id_parada": "lago-01",
+      "tipo": "complemento",
+      "titulo": "Haz de totora",
+      "descripcion": "Muchos tallos delgados, unidos por una atadura, forman un cuerpo más resistente que cada tallo por separado.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "lago/uros",
+      "fuente_parada": "Ministerio de Cultura · BDPI",
+      "url_fuente": "https://bdpi.cultura.gob.pe/pueblos/uro",
+      "modelo": "totora",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "lago-03",
+      "id_sala": "lago",
+      "id_parada": "lago-01",
+      "tipo": "complemento",
+      "titulo": "Cesta de fibra",
+      "descripcion": "Sigue una vuelta del tejido y observa cómo se alterna su paso por delante y por detrás de las varillas.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "lago/uros",
+      "fuente_parada": "Ministerio de Cultura · BDPI",
+      "url_fuente": "https://bdpi.cultura.gob.pe/pueblos/uro",
+      "modelo": "cesta",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-01",
+      "id_sala": "danzas",
+      "id_parada": "danzas-01",
+      "tipo": "principal",
+      "titulo": "Diablada puneña",
+      "descripcion": "La máscara y la indumentaria dan vida al personaje del diablo. Las comunidades reinterpretaron esta figura de origen católico desde sus propias prácticas culturales andinas.",
+      "pregunta": "¿Cómo cambia el rostro de un danzante?",
+      "contexto": "En 2021, el Ministerio de Cultura declaró la Diablada Puneña Patrimonio Cultural de la Nación. Acerca la fotografía para observar cómo la máscara transforma el perfil del bailarín.",
+      "ruta": "danzas/diablada",
+      "fuente_parada": "El Peruano · Ministerio de Cultura",
+      "url_fuente": "https://busquedas.elperuano.pe/dispositivo/NL/1992375-1",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-03",
+      "id_sala": "danzas",
+      "id_parada": "danzas-01",
+      "tipo": "complemento",
+      "titulo": "Máscara de la Diablada",
+      "descripcion": "Observa la curva de cada cuerno y después los ojos y los dientes. La máscara amplifica el gesto para hacerlo visible desde lejos.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/diablada",
+      "fuente_parada": "El Peruano · Ministerio de Cultura",
+      "url_fuente": "https://busquedas.elperuano.pe/dispositivo/NL/1992375-1",
+      "modelo": "mascara",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-05",
+      "id_sala": "danzas",
+      "id_parada": "danzas-01",
+      "tipo": "complemento",
+      "titulo": "Azoguini",
+      "descripcion": "En otro traje, la combinación de tonos fríos y reflejos metálicos modifica la silueta del personaje.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/diablada",
+      "fuente_parada": "El Peruano · Ministerio de Cultura",
+      "url_fuente": "https://busquedas.elperuano.pe/dispositivo/NL/1992375-1",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-06",
+      "id_sala": "danzas",
+      "id_parada": "danzas-01",
+      "tipo": "complemento",
+      "titulo": "Diablada en Juli",
+      "descripcion": "Compara los colores y las proporciones del traje con los de la primera fotografía.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/diablada",
+      "fuente_parada": "El Peruano · Ministerio de Cultura",
+      "url_fuente": "https://busquedas.elperuano.pe/dispositivo/NL/1992375-1",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-02",
+      "id_sala": "danzas",
+      "id_parada": "danzas-02",
+      "tipo": "principal",
+      "titulo": "Morenada",
+      "descripcion": "Las asociaciones de morenadas reúnen a familias y barrios. La preparación colectiva de la danza fortalece los vínculos entre sus integrantes mucho antes de la presentación en las calles.",
+      "pregunta": "¿Qué papel cumplen las asociaciones?",
+      "contexto": "En 2021 se reconoció como Patrimonio Cultural de la Nación a la Morenada, Rey Moreno y Rey Caporal del departamento de Puno.",
+      "ruta": "danzas/morenada",
+      "fuente_parada": "Ministerio de Cultura · R. V. 108-2021",
+      "url_fuente": "https://www.gob.pe/institucion/cultura/normas-legales/1897352-108-2021-vmpcic-mc",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-07",
+      "id_sala": "danzas",
+      "id_parada": "danzas-02",
+      "tipo": "complemento",
+      "titulo": "Bordado y volumen",
+      "descripcion": "Las franjas del traje crean un ritmo horizontal. Busca las pequeñas piezas que recogen la luz al moverse.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/morenada",
+      "fuente_parada": "Ministerio de Cultura · R. V. 108-2021",
+      "url_fuente": "https://www.gob.pe/institucion/cultura/normas-legales/1897352-108-2021-vmpcic-mc",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-08",
+      "id_sala": "danzas",
+      "id_parada": "danzas-02",
+      "tipo": "complemento",
+      "titulo": "La danza en la calle",
+      "descripcion": "La repetición del gesto, los sombreros y la distancia entre las bailarinas permiten leer el movimiento colectivo.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/morenada",
+      "fuente_parada": "Ministerio de Cultura · R. V. 108-2021",
+      "url_fuente": "https://www.gob.pe/institucion/cultura/normas-legales/1897352-108-2021-vmpcic-mc",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "danzas-04",
+      "id_sala": "danzas",
+      "id_parada": "danzas-02",
+      "tipo": "complemento",
+      "titulo": "Matraca de madera",
+      "descripcion": "Una lámina vibra al rozar los dientes de una rueda. El modelo muestra por qué la rotación puede producir un sonido repetido.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "danzas/morenada",
+      "fuente_parada": "Ministerio de Cultura · R. V. 108-2021",
+      "url_fuente": "https://www.gob.pe/institucion/cultura/normas-legales/1897352-108-2021-vmpcic-mc",
+      "modelo": "matraca",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-01",
+      "id_sala": "festividades",
+      "id_parada": "festividades-01",
+      "tipo": "principal",
+      "titulo": "Santuario de la Candelaria",
+      "descripcion": "Cada febrero, Puno celebra a la Virgen de la Candelaria. Las prácticas católicas conviven con elementos de la cosmovisión andina. La celebración se extiende del santuario a las calles con músicos y danzantes.",
+      "pregunta": "¿Cuándo se transforma la ciudad?",
+      "contexto": "En 2014 la UNESCO inscribió esta festividad en la Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad. La inscripción corresponde a la práctica cultural.",
+      "ruta": "festividades/candelaria",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-05",
+      "id_sala": "festividades",
+      "id_parada": "festividades-01",
+      "tipo": "complemento",
+      "titulo": "Fiesta en la calle",
+      "descripcion": "La celebración también ocupa el espacio público. Observa la cercanía entre la fila de danzantes y el público.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/candelaria",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-06",
+      "id_sala": "festividades",
+      "id_parada": "festividades-01",
+      "tipo": "complemento",
+      "titulo": "Al otro lado de las puertas",
+      "descripcion": "Tras los tres arcos de la entrada, la luz azul del interior conduce hacia el retablo.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/candelaria",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-03",
+      "id_sala": "festividades",
+      "id_parada": "festividades-01",
+      "tipo": "complemento",
+      "titulo": "Candelero de plata",
+      "descripcion": "El pequeño plato bajo la vela recoge la cera. Inclina el modelo para descubrir su perfil.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/candelaria",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": "candelero",
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-02",
+      "id_sala": "festividades",
+      "id_parada": "festividades-02",
+      "tipo": "principal",
+      "titulo": "Altar de la Candelaria",
+      "descripcion": "Músicos y danzantes de varias generaciones comparten ensayos durante meses. En los talleres familiares también se enseñan las técnicas para confeccionar y adornar los trajes.",
+      "pregunta": "¿Cómo se transmite la celebración?",
+      "contexto": "La imagen del altar muestra el centro de la devoción. Durante la festividad, las agrupaciones trasladan su homenaje al espacio público mediante la música y la danza.",
+      "ruta": "festividades/altar",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-07",
+      "id_sala": "festividades",
+      "id_parada": "festividades-02",
+      "tipo": "complemento",
+      "titulo": "La fachada",
+      "descripcion": "Compara los tres ejes de la fachada con la distribución de las columnas del retablo.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/altar",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-08",
+      "id_sala": "festividades",
+      "id_parada": "festividades-02",
+      "tipo": "complemento",
+      "titulo": "La procesión y la danza",
+      "descripcion": "La devoción sale del templo y se expresa también mediante la preparación de trajes, música y danza.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/altar",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": null,
+      "modelo_alternativo": null,
+      "nota": null
+    },
+    {
+      "id_ficha": "festividades-04",
+      "id_sala": "festividades",
+      "id_parada": "festividades-02",
+      "tipo": "complemento",
+      "titulo": "Corona de filigrana",
+      "descripcion": "Sigue los arcos de metal alrededor del aro y busca los huecos que deja el entramado. Este diseño es un estudio libre.",
+      "pregunta": null,
+      "contexto": null,
+      "ruta": "festividades/altar",
+      "fuente_parada": "UNESCO · Patrimonio cultural inmaterial",
+      "url_fuente": "https://ich.unesco.org/es/RL/la-festividad-de-la-virgen-de-la-candelaria-en-puno-00956",
+      "modelo": "corona",
+      "modelo_alternativo": null,
+      "nota": null
+    }
+  ],
+  "salas": [
+    {
+      "id_sala": "arquitectura",
+      "nombre": "Arquitectura",
+      "lema": "De piedra y madera",
+      "descripcion": "Una sirena entre columnas, un arco que guarda dos fechas y un balcón que mira a dos calles. Recorre la ciudad a través de sus fachadas.",
+      "id_foto_fondo": "f7"
+    },
+    {
+      "id_sala": "arqueologia",
+      "nombre": "Arqueología",
+      "lema": "Frente a Umayo",
+      "descripcion": "En una península de la laguna se alzan torres funerarias. El recorrido sigue las juntas de la piedra hasta encontrar la silueta de un animal.",
+      "id_foto_fondo": "f2"
+    },
+    {
+      "id_sala": "lago",
+      "nombre": "Lago Titicaca",
+      "lema": "Sobre la totora",
+      "descripcion": "Sigue el viaje de una planta que crece en el agua y se convierte en suelo, refugio y embarcación en la bahía de Puno.",
+      "id_foto_fondo": "f32"
+    },
+    {
+      "id_sala": "danzas",
+      "nombre": "Danzas",
+      "lema": "Rostros en movimiento",
+      "descripcion": "Una mirada detrás de las máscaras. Descubre cómo el bordado, el sonido y el movimiento dan vida a los personajes de la fiesta.",
+      "id_foto_fondo": "f23"
+    },
+    {
+      "id_sala": "festividades",
+      "nombre": "Festividades",
+      "lema": "Febrero en Puno",
+      "descripcion": "Desde las puertas del santuario hasta el altar, sigue el camino de la devoción a la Virgen de la Candelaria.",
+      "id_foto_fondo": "f27"
+    }
+  ],
+  "fotografias": [
+    {
+      "id_foto": "f0",
+      "titulo": "Basílica Catedral de Puno 01",
+      "autor": "Omar Vega Ramos",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Catedral_de_Puno_01.jpg",
+      "ancho_px": 1950,
+      "alto_px": 2600,
+      "archivo_web": "arte/f0.webp"
+    },
+    {
+      "id_foto": "f1",
+      "titulo": "Torres de Sillustani",
+      "autor": "Das Nili",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Sillustani.jpg",
+      "ancho_px": 1772,
+      "alto_px": 1240,
+      "archivo_web": "arte/f1.webp"
+    },
+    {
+      "id_foto": "f2",
+      "titulo": "Sillustani · torre en ruinas",
+      "autor": "Kevstan",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Ruins_of_chullpa_at_Sillustani.JPG",
+      "ancho_px": 1800,
+      "alto_px": 1350,
+      "archivo_web": "arte/f2.webp"
+    },
+    {
+      "id_foto": "f3",
+      "titulo": "Sillustani · paisaje",
+      "autor": "Bgabel",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Altipl-sillustani.jpg",
+      "ancho_px": 1704,
+      "alto_px": 2272,
+      "archivo_web": "arte/f3.webp"
+    },
+    {
+      "id_foto": "f4",
+      "titulo": "Sillustani · relieve de lagartija",
+      "autor": "Kevstan",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Iguana_Detail_on_Chullpa.JPG",
+      "ancho_px": 1800,
+      "alto_px": 1350,
+      "archivo_web": "arte/f4.webp"
+    },
+    {
+      "id_foto": "f5",
+      "titulo": "Calle Conde de Lemos",
+      "autor": "Omar Vega Ramos",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Calle_Conde_de_Lemos_en_Puno.jpg",
+      "ancho_px": 1350,
+      "alto_px": 1800,
+      "archivo_web": "arte/f5.webp"
+    },
+    {
+      "id_foto": "f6",
+      "titulo": "Catedral desde la Plaza Mayor",
+      "autor": "Murray Foubister",
+      "licencia": "CC BY-SA 2.0",
+      "url_original": "https://commons.wikimedia.org/wiki/?curid=51806471",
+      "ancho_px": 1200,
+      "alto_px": 800,
+      "archivo_web": "arte/f6.webp"
+    },
+    {
+      "id_foto": "f7",
+      "titulo": "Catedral de Puno · exterior",
+      "autor": "Lucy Carcasi",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Detalles_del_exterior_de_la_Catedral_de_Puno.jpg",
+      "ancho_px": 1200,
+      "alto_px": 1800,
+      "archivo_web": "arte/f7.webp"
+    },
+    {
+      "id_foto": "f8",
+      "titulo": "Retablo de la Catedral",
+      "autor": "Abel Apaza",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Retablo_de_la_Catedral_de_Puno.jpg",
+      "ancho_px": 1350,
+      "alto_px": 1800,
+      "archivo_web": "arte/f8.webp"
+    },
+    {
+      "id_foto": "f9",
+      "titulo": "Sirena de la portada",
+      "autor": "Ciudades",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/?curid=88752871",
+      "ancho_px": 758,
+      "alto_px": 500,
+      "archivo_web": "arte/f9.webp"
+    },
+    {
+      "id_foto": "f14",
+      "titulo": "Arco Deustua y glorieta",
+      "autor": "Abelchristian111",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:El_Arco_Deustua%2C_un_monumento_de_orgullo_y_memoria_en_el_coraz%C3%B3n_de_Puno.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1800,
+      "archivo_web": "arte/f14.webp"
+    },
+    {
+      "id_foto": "f15",
+      "titulo": "Arco Deustua · frente",
+      "autor": "Jordan Israel",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Arco_Deustua_-_Puno.jpg",
+      "ancho_px": 1950,
+      "alto_px": 2600,
+      "archivo_web": "arte/f15.webp"
+    },
+    {
+      "id_foto": "f16",
+      "titulo": "Arco Deustua · reverso",
+      "autor": "Jordan Israel",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Arco_Deustua_Puno.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1350,
+      "archivo_web": "arte/f16.webp"
+    },
+    {
+      "id_foto": "f17",
+      "titulo": "Balcón del Conde de Lemos",
+      "autor": "Omar Vega Ramos",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Balc%C3%B3n_del_Conde_de_Lemos_en_Puno_01.jpg",
+      "ancho_px": 2600,
+      "alto_px": 1950,
+      "archivo_web": "arte/f17.webp"
+    },
+    {
+      "id_foto": "f20",
+      "titulo": "Diablo en la Candelaria",
+      "autor": "Ciudades",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Diablo_en_la_Candelaria_Puno_2014.jpg",
+      "ancho_px": 1439,
+      "alto_px": 2554,
+      "archivo_web": "arte/f20.webp"
+    },
+    {
+      "id_foto": "f21",
+      "titulo": "Diablada · Azoguini",
+      "autor": "De los Ordoño, Ortega, Mendoza, Cahuana, Gomez, Holguin de PLATERIA",
+      "licencia": "CC0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Diablada_Pune%C3%B1a%2C_Diablada_Azoguini%2C_Puno-Peru_%28cropped%29.jpg",
+      "ancho_px": 968,
+      "alto_px": 1607,
+      "archivo_web": "arte/f21.webp"
+    },
+    {
+      "id_foto": "f22",
+      "titulo": "Diablada · Juli",
+      "autor": "De los Ordoño, Ortega, Mendoza, Cahuana, Gomez, Holguin de PLATERIA",
+      "licencia": "CC0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Diablada_Centinelas_Del_Altiplano%2C_Puno-Peru.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1741,
+      "archivo_web": "arte/f22.webp"
+    },
+    {
+      "id_foto": "f23",
+      "titulo": "Máscara de Diablada puneña",
+      "autor": "Tomas Sobek",
+      "licencia": "CC BY 2.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Diablada_punena_mask.jpg",
+      "ancho_px": 2600,
+      "alto_px": 1950,
+      "archivo_web": "arte/f23.webp"
+    },
+    {
+      "id_foto": "f24",
+      "titulo": "Morenada de Puno",
+      "autor": "Ciudades",
+      "licencia": "CC BY-SA 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Morenada_de_Puno.JPG",
+      "ancho_px": 2600,
+      "alto_px": 1831,
+      "archivo_web": "arte/f24.webp"
+    },
+    {
+      "id_foto": "f25",
+      "titulo": "Morenada · indumentaria",
+      "autor": "De los Ordoño, Ortega, Mendoza, Cahuana, Gomez, Holguin de PLATERIA",
+      "licencia": "CC0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Morenada_Pune%C3%B1a%2C_Puno-Peru.jpg",
+      "ancho_px": 1526,
+      "alto_px": 1800,
+      "archivo_web": "arte/f25.webp"
+    },
+    {
+      "id_foto": "f26",
+      "titulo": "Altar de la Candelaria",
+      "autor": "Miguel Angel Chong",
+      "licencia": "CC BY 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Altar_Virgen_de_la_Candelaria_SJB%2C_Puno.jpg",
+      "ancho_px": 2600,
+      "alto_px": 1950,
+      "archivo_web": "arte/f26.webp"
+    },
+    {
+      "id_foto": "f27",
+      "titulo": "Morenada en la Candelaria",
+      "autor": "RicardoMarconato",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:La_fiesta_de_la_Virgen_de_la_Candelaria_en_Puno_-_chicas.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1199,
+      "archivo_web": "arte/f27.webp"
+    },
+    {
+      "id_foto": "f28",
+      "titulo": "Santuario de la Candelaria",
+      "autor": "Ordzonhyd Rudyard Tarco Palomino",
+      "licencia": "CC BY 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Santuario_Virgen_Candelaria%2C_Puno.jpg",
+      "ancho_px": 2600,
+      "alto_px": 1958,
+      "archivo_web": "arte/f28.webp"
+    },
+    {
+      "id_foto": "f29",
+      "titulo": "Balsa de los Uros",
+      "autor": "Kataleya Torrsh",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Bote_de_ca%C3%B1a_o_caballito_de_totora.jpg",
+      "ancho_px": 2600,
+      "alto_px": 1950,
+      "archivo_web": "arte/f29.webp"
+    },
+    {
+      "id_foto": "f30",
+      "titulo": "Balsa en los canales",
+      "autor": "H.dav.are",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Traditional_reed_boat_in_the_Uros_floating_islands.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1013,
+      "archivo_web": "arte/f30.webp"
+    },
+    {
+      "id_foto": "f32",
+      "titulo": "Amantaní desde Pachatata",
+      "autor": "H.dav.are",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Landscape_of_Amantan%C3%AD_Island_from_Pachatata_temple.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1013,
+      "archivo_web": "arte/f32.webp"
+    },
+    {
+      "id_foto": "f33",
+      "titulo": "Bahía de Puno",
+      "autor": "Carlillasa",
+      "licencia": "CC BY-SA 4.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_del_lago_Titicaca_en_Puno.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1200,
+      "archivo_web": "arte/f33.webp"
+    },
+    {
+      "id_foto": "f35",
+      "titulo": "Lago Titicaca · vista del paisaje",
+      "autor": "Pavel Špindler",
+      "licencia": "CC BY 3.0",
+      "url_original": "https://commons.wikimedia.org/wiki/File:Jezero_Titicaca_-_panoramio.jpg",
+      "ancho_px": 1800,
+      "alto_px": 1212,
+      "archivo_web": "arte/f35.webp"
+    }
+  ],
+  "ficha_foto": [
+    {
+      "id_ficha": "arquitectura-01",
+      "id_foto": "f0",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-01",
+      "id_foto": "f6",
+      "orden": 2
+    },
+    {
+      "id_ficha": "arquitectura-01",
+      "id_foto": "f7",
+      "orden": 3
+    },
+    {
+      "id_ficha": "arquitectura-01",
+      "id_foto": "f8",
+      "orden": 4
+    },
+    {
+      "id_ficha": "arquitectura-01",
+      "id_foto": "f9",
+      "orden": 5
+    },
+    {
+      "id_ficha": "arquitectura-05",
+      "id_foto": "f9",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-12",
+      "id_foto": "f8",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-06",
+      "id_foto": "f15",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-06",
+      "id_foto": "f14",
+      "orden": 2
+    },
+    {
+      "id_ficha": "arquitectura-06",
+      "id_foto": "f16",
+      "orden": 3
+    },
+    {
+      "id_ficha": "arquitectura-14",
+      "id_foto": "f14",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-15",
+      "id_foto": "f16",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-07",
+      "id_foto": "f17",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-07",
+      "id_foto": "f5",
+      "orden": 2
+    },
+    {
+      "id_ficha": "arquitectura-16",
+      "id_foto": "f5",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arquitectura-17",
+      "id_foto": "f17",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arqueologia-01",
+      "id_foto": "f3",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arqueologia-01",
+      "id_foto": "f4",
+      "orden": 2
+    },
+    {
+      "id_ficha": "arqueologia-01",
+      "id_foto": "f2",
+      "orden": 3
+    },
+    {
+      "id_ficha": "arqueologia-01",
+      "id_foto": "f1",
+      "orden": 4
+    },
+    {
+      "id_ficha": "arqueologia-04",
+      "id_foto": "f4",
+      "orden": 1
+    },
+    {
+      "id_ficha": "arqueologia-05",
+      "id_foto": "f2",
+      "orden": 1
+    },
+    {
+      "id_ficha": "lago-01",
+      "id_foto": "f29",
+      "orden": 1
+    },
+    {
+      "id_ficha": "lago-01",
+      "id_foto": "f30",
+      "orden": 2
+    },
+    {
+      "id_ficha": "lago-01",
+      "id_foto": "f33",
+      "orden": 3
+    },
+    {
+      "id_ficha": "lago-01",
+      "id_foto": "f35",
+      "orden": 4
+    },
+    {
+      "id_ficha": "lago-04",
+      "id_foto": "f30",
+      "orden": 1
+    },
+    {
+      "id_ficha": "lago-05",
+      "id_foto": "f33",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-01",
+      "id_foto": "f20",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-01",
+      "id_foto": "f23",
+      "orden": 2
+    },
+    {
+      "id_ficha": "danzas-01",
+      "id_foto": "f21",
+      "orden": 3
+    },
+    {
+      "id_ficha": "danzas-01",
+      "id_foto": "f22",
+      "orden": 4
+    },
+    {
+      "id_ficha": "danzas-03",
+      "id_foto": "f23",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-05",
+      "id_foto": "f21",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-06",
+      "id_foto": "f22",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-02",
+      "id_foto": "f24",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-02",
+      "id_foto": "f25",
+      "orden": 2
+    },
+    {
+      "id_ficha": "danzas-02",
+      "id_foto": "f27",
+      "orden": 3
+    },
+    {
+      "id_ficha": "danzas-07",
+      "id_foto": "f25",
+      "orden": 1
+    },
+    {
+      "id_ficha": "danzas-08",
+      "id_foto": "f27",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-01",
+      "id_foto": "f28",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-01",
+      "id_foto": "f27",
+      "orden": 2
+    },
+    {
+      "id_ficha": "festividades-01",
+      "id_foto": "f26",
+      "orden": 3
+    },
+    {
+      "id_ficha": "festividades-05",
+      "id_foto": "f27",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-06",
+      "id_foto": "f26",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-02",
+      "id_foto": "f26",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-02",
+      "id_foto": "f28",
+      "orden": 2
+    },
+    {
+      "id_ficha": "festividades-02",
+      "id_foto": "f27",
+      "orden": 3
+    },
+    {
+      "id_ficha": "festividades-07",
+      "id_foto": "f28",
+      "orden": 1
+    },
+    {
+      "id_ficha": "festividades-08",
+      "id_foto": "f27",
+      "orden": 1
+    }
+  ],
+  "acercamientos": [
+    {
+      "id_foto": "f0",
+      "orden": 1,
+      "detalle": "Campanario",
+      "x": 0.28,
+      "y": 0.33,
+      "zoom": 4
+    },
+    {
+      "id_foto": "f0",
+      "orden": 2,
+      "detalle": "Reloj",
+      "x": 0.79,
+      "y": 0.42,
+      "zoom": 4
+    },
+    {
+      "id_foto": "f0",
+      "orden": 3,
+      "detalle": "Portada",
+      "x": 0.53,
+      "y": 0.59,
+      "zoom": 2.65
+    },
+    {
+      "id_foto": "f3",
+      "orden": 1,
+      "detalle": "Coronación",
+      "x": 0.4,
+      "y": 0.23,
+      "zoom": 2.5
+    },
+    {
+      "id_foto": "f3",
+      "orden": 2,
+      "detalle": "Talla",
+      "x": 0.47,
+      "y": 0.45,
+      "zoom": 4.5
+    },
+    {
+      "id_foto": "f4",
+      "orden": 1,
+      "detalle": "Relieve",
+      "x": 0.54,
+      "y": 0.47,
+      "zoom": 2
+    },
+    {
+      "id_foto": "f8",
+      "orden": 1,
+      "detalle": "Retablo",
+      "x": 0.53,
+      "y": 0.36,
+      "zoom": 2.6
+    },
+    {
+      "id_foto": "f9",
+      "orden": 1,
+      "detalle": "Instrumento",
+      "x": 0.58,
+      "y": 0.51,
+      "zoom": 2.25
+    },
+    {
+      "id_foto": "f15",
+      "orden": 1,
+      "detalle": "Fecha",
+      "x": 0.49,
+      "y": 0.216,
+      "zoom": 5
+    },
+    {
+      "id_foto": "f15",
+      "orden": 2,
+      "detalle": "Dovelas",
+      "x": 0.25,
+      "y": 0.318,
+      "zoom": 3.2
+    },
+    {
+      "id_foto": "f17",
+      "orden": 1,
+      "detalle": "Balcón",
+      "x": 0.5,
+      "y": 0.3,
+      "zoom": 3.35
+    },
+    {
+      "id_foto": "f17",
+      "orden": 2,
+      "detalle": "Soportes",
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 5
+    },
+    {
+      "id_foto": "f20",
+      "orden": 1,
+      "detalle": "Máscara",
+      "x": 0.49,
+      "y": 0.21,
+      "zoom": 3
+    },
+    {
+      "id_foto": "f20",
+      "orden": 2,
+      "detalle": "Bordado",
+      "x": 0.45,
+      "y": 0.45,
+      "zoom": 3
+    },
+    {
+      "id_foto": "f23",
+      "orden": 1,
+      "detalle": "Rostro",
+      "x": 0.47,
+      "y": 0.47,
+      "zoom": 2.7
+    },
+    {
+      "id_foto": "f23",
+      "orden": 2,
+      "detalle": "Cuernos",
+      "x": 0.47,
+      "y": 0.19,
+      "zoom": 1.7
+    },
+    {
+      "id_foto": "f24",
+      "orden": 1,
+      "detalle": "Sombrero",
+      "x": 0.615,
+      "y": 0.2,
+      "zoom": 3.55
+    },
+    {
+      "id_foto": "f24",
+      "orden": 2,
+      "detalle": "Matraca",
+      "x": 0.66,
+      "y": 0.7,
+      "zoom": 4.25
+    },
+    {
+      "id_foto": "f26",
+      "orden": 1,
+      "detalle": "Imagen central",
+      "x": 0.51,
+      "y": 0.43,
+      "zoom": 4.25
+    },
+    {
+      "id_foto": "f26",
+      "orden": 2,
+      "detalle": "Retablo",
+      "x": 0.5,
+      "y": 0.41,
+      "zoom": 1.8
+    },
+    {
+      "id_foto": "f27",
+      "orden": 1,
+      "detalle": "Danzantes",
+      "x": 0.43,
+      "y": 0.46,
+      "zoom": 2
+    },
+    {
+      "id_foto": "f28",
+      "orden": 1,
+      "detalle": "Arcos",
+      "x": 0.49,
+      "y": 0.51,
+      "zoom": 1.8
+    },
+    {
+      "id_foto": "f28",
+      "orden": 2,
+      "detalle": "Cruz",
+      "x": 0.5,
+      "y": 0.17,
+      "zoom": 3.1
+    },
+    {
+      "id_foto": "f29",
+      "orden": 1,
+      "detalle": "Embarcación",
+      "x": 0.5,
+      "y": 0.46,
+      "zoom": 2
+    },
+    {
+      "id_foto": "f29",
+      "orden": 2,
+      "detalle": "Proa",
+      "x": 0.34,
+      "y": 0.46,
+      "zoom": 4.3
+    },
+    {
+      "id_foto": "f30",
+      "orden": 1,
+      "detalle": "Canal",
+      "x": 0.57,
+      "y": 0.51,
+      "zoom": 2.8
+    }
+  ],
+  "panoramas": [
+    {
+      "ruta": "arquitectura/catedral",
+      "lugar": "Plaza Mayor de Puno",
+      "grupo": "Ciudad y miradores",
+      "url_pagina": "https://puno360.com/visita-virtual/plaza-mayor/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/plaza-mayor-puno/index.htm"
+    },
+    {
+      "ruta": "arquitectura/arco",
+      "lugar": "Arco Deustua",
+      "grupo": "Ciudad y miradores",
+      "url_pagina": "https://puno360.com/virtual-tour/arco-deustua/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/arco-deustua/index.htm"
+    },
+    {
+      "ruta": "visitas/kuntur-wasi",
+      "lugar": "Mirador Kuntur Wasi",
+      "grupo": "Ciudad y miradores",
+      "url_pagina": "https://puno360.com/visita-virtual/mirador-kuntur-wasi/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/mirador-kuntur-wasi/index.htm"
+    },
+    {
+      "ruta": "visitas/puma-uta",
+      "lugar": "Mirador Puma Uta",
+      "grupo": "Ciudad y miradores",
+      "url_pagina": "https://puno360.com/visita-virtual/mirador-puma-uta/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/mirador-puma-uta/index.htm"
+    },
+    {
+      "ruta": "visitas/huajsapata",
+      "lugar": "Cerro Huajsapata",
+      "grupo": "Ciudad y miradores",
+      "url_pagina": "https://puno360.com/visita-virtual/cerro-huajsapata/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/cerro-huajsapata/index.htm"
+    },
+    {
+      "ruta": "arqueologia/sillustani",
+      "lugar": "Chullpas de Sillustani",
+      "grupo": "Arqueología",
+      "url_pagina": "https://puno360.com/visita-virtual/chullpas-de-sillustani/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/chullpas-de-sillustani/index.htm"
+    },
+    {
+      "ruta": "visitas/aramu-muru",
+      "lugar": "Portal Aramu Muru",
+      "grupo": "Arqueología",
+      "url_pagina": "https://puno360.com/visita-virtual/portal-aramu-muru/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/portal-aramu-muru/index.htm"
+    },
+    {
+      "ruta": "lago/uros",
+      "lugar": "Isla de los Uros",
+      "grupo": "Lago Titicaca",
+      "url_pagina": "https://puno360.com/visita-virtual/isla-de-los-uros/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/isla-de-los-uros/index.htm"
+    },
+    {
+      "ruta": "visitas/taquile",
+      "lugar": "Isla Taquile",
+      "grupo": "Lago Titicaca",
+      "url_pagina": "https://puno360.com/visita-virtual/isla-taquile/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/isla-taquile/index.htm"
+    },
+    {
+      "ruta": "visitas/yavari",
+      "lugar": "Buque Yavarí",
+      "grupo": "Lago Titicaca",
+      "url_pagina": "https://puno360.com/visita-virtual/buque-yavari/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/buque-yavari/index.htm"
+    },
+    {
+      "ruta": "visitas/puerto",
+      "lugar": "Puerto de Puno",
+      "grupo": "Lago Titicaca",
+      "url_pagina": "https://puno360.com/visita-virtual/puerto-puno/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/puerto-lago-titicaca/index.htm"
+    },
+    {
+      "ruta": "visitas/chucuito",
+      "lugar": "Catedral de Chucuito",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/catedral-de-chucuito/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/catedral-de-chucuito/index.htm"
+    },
+    {
+      "ruta": "visitas/pomata",
+      "lugar": "Templo de Santiago Apóstol de Pomata",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-santiago-apostol/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-santiago-apostol-de-pomata/index.htm"
+    },
+    {
+      "ruta": "visitas/santo-domingo",
+      "lugar": "Templo de Santo Domingo",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-santo-domingo/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-santo-domingo/index.htm"
+    },
+    {
+      "ruta": "visitas/san-pedro",
+      "lugar": "Templo de San Pedro Mártir",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-san-pedro-martir/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-san-pedro-martir/index.htm"
+    },
+    {
+      "ruta": "visitas/san-juan",
+      "lugar": "Templo de San Juan de Letrán",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-san-juan-de-letran/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-san-juan-de-letran/index.htm"
+    },
+    {
+      "ruta": "visitas/santa-cruz",
+      "lugar": "Templo de Santa Cruz de Jerusalén",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-santa-cruz-de-jerusalen/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-santa-cruz-de-jerusalen/index.htm"
+    },
+    {
+      "ruta": "visitas/asuncion",
+      "lugar": "Templo de Nuestra Señora de la Asunción",
+      "grupo": "Templos",
+      "url_pagina": "https://puno360.com/visita-virtual/templo-de-nuestra-senora-de-la-asuncion/",
+      "url_visor": "https://s3.us-east-2.amazonaws.com/puno.tourvirtual360.pe/templo-de-nuestra-senora-de-la-asuncion/index.htm"
+    }
+  ],
+  "guiones": [
+    {
+      "clave": "catedral",
+      "id_ficha": "arquitectura-01",
+      "tipo": "guia",
+      "texto": "Vamos a mirar la Catedral de Puno de cerca. Entre flores y aves andinas, dos sirenas tocan instrumentos de cuerda en la portada. ¿Puedes encontrar una de ellas?"
+    },
+    {
+      "clave": "arco",
+      "id_ficha": "arquitectura-06",
+      "tipo": "guia",
+      "texto": "En el barrio Independencia encontrarás el Arco Deustua. Hay dos fechas para buscar. Una está en lo alto del arco y la otra, en las construcciones laterales."
+    },
+    {
+      "clave": "lemos",
+      "id_ficha": "arquitectura-07",
+      "tipo": "guia",
+      "texto": "El balcón del Conde de Lemos se asoma a dos calles. Si sigues sus paneles hasta la esquina, verás cómo se unen bajo el mismo alero."
+    },
+    {
+      "clave": "sillustani",
+      "id_ficha": "arqueologia-01",
+      "tipo": "guia",
+      "texto": "Mira la torre de piedra. A orillas de la laguna Umayo, las chullpas de Sillustani guardaban a los muertos. Sigue con la mirada una junta entre dos bloques."
+    },
+    {
+      "clave": "uros",
+      "id_ficha": "lago-01",
+      "tipo": "guia",
+      "texto": "En la bahía de Puno, las familias de los Uros mantienen a flote sus islas de totora. La misma planta forma parte del suelo, de las casas y de las balsas."
+    },
+    {
+      "clave": "diablada",
+      "id_ficha": "danzas-01",
+      "tipo": "guia",
+      "texto": "Si solo pudieras ver la sombra del danzante, ¿lo reconocerías? Mira los cuernos, el brillo del bordado y las manos del danzante. Ahora abre la fotografía de la máscara. ¿Qué rasgo reconoces primero?"
+    },
+    {
+      "clave": "morenada",
+      "id_ficha": "danzas-02",
+      "tipo": "guia",
+      "texto": "Abre la foto del conjunto. Elige un detalle dorado y búscalo en los otros trajes. Ahora fíjate en la matraca que lleva el danzante entre las manos."
+    },
+    {
+      "clave": "candelaria",
+      "id_ficha": "festividades-01",
+      "tipo": "guia",
+      "texto": "Vamos a seguir una línea azul. Empieza en la puerta, sube por la fachada y mira hacia las cruces. En la próxima fotografía vamos a entrar en el santuario."
+    },
+    {
+      "clave": "altar",
+      "id_ficha": "festividades-02",
+      "tipo": "guia",
+      "texto": "Deja que la vista se acostumbre a la luz del altar. ¿Qué viste primero? Quizá las flores, quizá el dorado. Busca a la Virgen en el centro y sigue la simetría del retablo hacia los lados."
+    },
+    {
+      "clave": "arquitectura-05",
+      "id_ficha": "arquitectura-05",
+      "tipo": "complemento",
+      "texto": "Entre las tallas de la portada, busca las manos de la sirena. Una sostiene el mástil y la otra alcanza las cuerdas."
+    },
+    {
+      "clave": "arquitectura-12",
+      "id_ficha": "arquitectura-12",
+      "tipo": "complemento",
+      "texto": "Desde la nave, las columnas y hornacinas guían la vista hacia el centro. Compara el dorado con la piedra de la portada exterior."
+    },
+    {
+      "clave": "arquitectura-02",
+      "id_ficha": "arquitectura-02",
+      "tipo": "complemento",
+      "texto": "En el visor puedes inclinar la pieza y mirar la boca desde abajo."
+    },
+    {
+      "clave": "arquitectura-03",
+      "id_ficha": "arquitectura-03",
+      "tipo": "complemento",
+      "texto": "Fíjate en la forma de esta flor. Si la giras un poco, verás que cada pétalo repite la forma del anterior."
+    },
+    {
+      "clave": "arquitectura-04",
+      "id_ficha": "arquitectura-04",
+      "tipo": "complemento",
+      "texto": "¿Cómo anunciabas tu llegada a una casa? Levantabas esta anilla y la dejabas caer sobre la placa de metal."
+    },
+    {
+      "clave": "arquitectura-14",
+      "id_ficha": "arquitectura-14",
+      "tipo": "complemento",
+      "texto": "El arco también sirve de marco. Mira la calle a través de la abertura y sigue sus líneas hasta el fondo."
+    },
+    {
+      "clave": "arquitectura-15",
+      "id_ficha": "arquitectura-15",
+      "tipo": "complemento",
+      "texto": "Estamos al otro lado del arco. Desde aquí se ve cómo la escalera une los dos lados del monumento."
+    },
+    {
+      "clave": "arquitectura-09",
+      "id_ficha": "arquitectura-09",
+      "tipo": "complemento",
+      "texto": "Unas piedras en forma de cuña, llamadas dovelas, forman la curva del arco. En esta puedes ver una flor."
+    },
+    {
+      "clave": "arquitectura-10",
+      "id_ficha": "arquitectura-10",
+      "tipo": "complemento",
+      "texto": "Busca la piedra más alta del arco. Se llama clave. Gira el modelo y observa la forma de sus costados."
+    },
+    {
+      "clave": "arquitectura-16",
+      "id_ficha": "arquitectura-16",
+      "tipo": "complemento",
+      "texto": "Imagina que caminas por esta calle. Al levantar la mirada, verías el balcón justo encima de tu cabeza."
+    },
+    {
+      "clave": "arquitectura-17",
+      "id_ficha": "arquitectura-17",
+      "tipo": "complemento",
+      "texto": "El balcón da la vuelta y continúa sobre la otra calle."
+    },
+    {
+      "clave": "arquitectura-11",
+      "id_ficha": "arquitectura-11",
+      "tipo": "complemento",
+      "texto": "Gira la pieza con calma. Según el ángulo, las varillas dejan ver más o menos de lo que hay detrás."
+    },
+    {
+      "clave": "arquitectura-08",
+      "id_ficha": "arquitectura-08",
+      "tipo": "complemento",
+      "texto": "Fíjate en la sombra del aro sobre la madera. ¿En qué punto golpearía la puerta si lo dejaras caer?"
+    },
+    {
+      "clave": "arqueologia-04",
+      "id_ficha": "arqueologia-04",
+      "tipo": "complemento",
+      "texto": "¿Ves la pequeña figura en la piedra? Sigue la sombra bajo su cuerpo y descubrirás la silueta de una lagartija."
+    },
+    {
+      "clave": "arqueologia-05",
+      "id_ficha": "arqueologia-05",
+      "tipo": "complemento",
+      "texto": "Compara las piedras del interior con las de la cara exterior."
+    },
+    {
+      "clave": "arqueologia-02",
+      "id_ficha": "arqueologia-02",
+      "tipo": "complemento",
+      "texto": "Cada fila de piedras se llama hilada. Elige una unión entre dos bloques y mira dónde cae en la fila siguiente."
+    },
+    {
+      "clave": "arqueologia-03",
+      "id_ficha": "arqueologia-03",
+      "tipo": "complemento",
+      "texto": "La losa descansa sobre dos grandes piedras. Y luego gira la pieza para ver el otro lado."
+    },
+    {
+      "clave": "lago-04",
+      "id_ficha": "lago-04",
+      "tipo": "complemento",
+      "texto": "Las balsas descansan junto a las islas. Busca sus puntas curvas y mira cómo se reflejan en el agua."
+    },
+    {
+      "clave": "lago-05",
+      "id_ficha": "lago-05",
+      "tipo": "complemento",
+      "texto": "Empieza por el azul del lago. Sigue la orilla y busca la franja de plantas que separa el agua de la ciudad."
+    },
+    {
+      "clave": "lago-02",
+      "id_ficha": "lago-02",
+      "tipo": "complemento",
+      "texto": "Un tallo se dobla con facilidad. ¿Qué cambia cuando juntamos muchos tallos y los atamos con fuerza?"
+    },
+    {
+      "clave": "lago-03",
+      "id_ficha": "lago-03",
+      "tipo": "complemento",
+      "texto": "Elige una fibra y sigue su camino alrededor de la cesta."
+    },
+    {
+      "clave": "danzas-03",
+      "id_ficha": "danzas-03",
+      "tipo": "complemento",
+      "texto": "Mira los ojos y los dientes de la máscara. El tamaño de estos detalles permite reconocer el gesto desde lejos."
+    },
+    {
+      "clave": "danzas-05",
+      "id_ficha": "danzas-05",
+      "tipo": "complemento",
+      "texto": "Busca los tonos fríos del traje. ¿Qué parte te llama más la atención cuando la luz toca el bordado?"
+    },
+    {
+      "clave": "danzas-06",
+      "id_ficha": "danzas-06",
+      "tipo": "complemento",
+      "texto": "Compara este traje con el de la primera foto. Mira cómo cambia la relación entre los colores."
+    },
+    {
+      "clave": "danzas-07",
+      "id_ficha": "danzas-07",
+      "tipo": "complemento",
+      "texto": "Recorre con la vista una franja del traje. Busca los pequeños adornos que brillan cuando el danzante se mueve."
+    },
+    {
+      "clave": "danzas-08",
+      "id_ficha": "danzas-08",
+      "tipo": "complemento",
+      "texto": "La distancia entre las bailarinas te ayuda a imaginar el ritmo de sus pasos."
+    },
+    {
+      "clave": "danzas-04",
+      "id_ficha": "danzas-04",
+      "tipo": "complemento",
+      "texto": "Gira la rueda de esta matraca con la mirada. Cada diente roza una lámina y la hace vibrar."
+    },
+    {
+      "clave": "festividades-05",
+      "id_ficha": "festividades-05",
+      "tipo": "complemento",
+      "texto": "Ahora, mira a quienes están al borde de la calle. ¿Qué distancia los separa de los danzantes?"
+    },
+    {
+      "clave": "festividades-06",
+      "id_ficha": "festividades-06",
+      "tipo": "complemento",
+      "texto": "Después de los tres arcos de la entrada, sigue la luz azul hasta el fondo del templo."
+    },
+    {
+      "clave": "festividades-03",
+      "id_ficha": "festividades-03",
+      "tipo": "complemento",
+      "texto": "¿Para qué sirve el pequeño plato bajo la vela? Recoge la cera que cae mientras la vela se consume."
+    },
+    {
+      "clave": "festividades-07",
+      "id_ficha": "festividades-07",
+      "tipo": "complemento",
+      "texto": "Vuelve a mirar las tres puertas del templo. Compara su posición con las columnas que viste en el interior."
+    },
+    {
+      "clave": "festividades-08",
+      "id_ficha": "festividades-08",
+      "tipo": "complemento",
+      "texto": "La celebración continúa en la calle. Busca los colores de los trajes entre las personas que acompañan la imagen."
+    },
+    {
+      "clave": "festividades-04",
+      "id_ficha": "festividades-04",
+      "tipo": "complemento",
+      "texto": "Observa los pequeños arcos de metal. Si giras la corona, verás pasar la luz entre ellos."
+    },
+    {
+      "clave": "catedral-pista",
+      "id_ficha": "arquitectura-01",
+      "tipo": "pista",
+      "texto": "Dos sirenas tocan pequeños instrumentos de cuerda entre los relieves de la portada. Amplía la foto y busca las cuerdas del charango."
+    },
+    {
+      "clave": "deustua-pista",
+      "id_ficha": "arquitectura-06",
+      "tipo": "pista",
+      "texto": "El arco y sus glorietas llevan fechas distintas. En la parte superior se lee mil ochocientos cuarenta y siete, y en las dos medias glorietas, mil ochocientos cuarenta y nueve."
+    },
+    {
+      "clave": "lemos-pista",
+      "id_ficha": "arquitectura-07",
+      "tipo": "pista",
+      "texto": "El balcón cerrado de madera se proyecta sobre las dos calles. Desde la esquina se aprecia cómo se unen sus paneles bajo el alero."
+    },
+    {
+      "clave": "uros-pista",
+      "id_ficha": "lago-01",
+      "tipo": "pista",
+      "texto": "La totora cumple varias funciones a la vez. Se ve bajo los pies, en las paredes tejidas de las casas y en las balsas."
+    }
+  ]
+}
