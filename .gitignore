@@ -1,0 +1,29 @@
+# Entorno de desarrollo y salidas del taller
+node_modules/
+taller3d/salida/
+coverage/
+.npm/
+*.log
+*.tmp
+*.bak
+
+# Configuración de equipo y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Los originales de Blender y los paquetes de distribución se guardan aparte.
+*.blend
+*.blend[0-9]*
+*.zip
+*.bundle
+*.7z
