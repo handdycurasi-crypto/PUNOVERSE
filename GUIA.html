@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-PE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de visita · Punoverse</title>
+<style>
+@font-face{font-family:Outfit;src:url(arte/outfit.ttf)}
+@font-face{font-family:Syne;src:url(arte/syne.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--papel:#fff2da;--oro:#edbf83;--linea:#d5b28b52}
+body{margin:0;background:#171411;color:var(--papel);font:17px/1.48 Outfit,system-ui,sans-serif}
+main{width:min(92vw,1350px);margin:auto;padding:26px 0 30px}
+header,.enlaces,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:20px;border-bottom:1px solid var(--linea)}
+header span{letter-spacing:.26em;font-size:16px;display:flex;align-items:center;gap:14px}
+small{display:block;color:var(--oro);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+a{color:inherit;text-decoration-color:#e9b47899;text-underline-offset:.28em}
+a:hover,a:focus-visible{color:var(--oro)}
+.ir{display:inline-block;font-size:16px;padding:11px 23px;border-radius:33px;background:var(--papel);text-decoration:none;color:#29170f}
+.ir:hover,.ir:focus-visible{background:var(--oro);color:#171411}
+h1,h2{font-family:Syne,Outfit,sans-serif;font-weight:530;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:clamp(42px,5.3vw,80px);margin:31px 0 14px}h2{font-size:clamp(25px,2.18vw,33px);margin:12px 0 4px}
+p{margin:8px 0 18px;color:#deceba}b{font-weight:520;color:var(--papel)}
+.intro{font-size:clamp(17px,1.45vw,22px)}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1vw;margin:32px 0}
+article{display:flex;flex-direction:column}
+article p{font-size:16px;max-width:44ch}
+figure{margin:0 0 20px;position:relative;aspect-ratio:1.41;overflow:hidden;border-radius:5px;background:#36281f}
+figure img{position:absolute;width:170%;left:-35%;top:50%;transform:translateY(-50%)}
+.isla img{top:42.4%;width:166%;left:-33%}
+.enlaces{margin-top:auto;font-size:15px;justify-content:flex-start;gap:24px}
+.enlaces a:first-child{color:var(--oro)}
+footer{border-top:1px solid var(--linea);padding-top:18px;color:#cdb9a3;font-size:15px}
+details{border-top:1px solid var(--linea);padding:17px 0}
+summary{cursor:pointer}details p{max-width:76ch}li{margin-bottom:8px}
+@media(max-width:860px){section{grid-template-columns:1fr;gap:38px}article p{max-width:none}figure{aspect-ratio:1.5}header span{font-size:13px}.ir{font-size:14px;padding:9px 15px}}
+@media print{section{grid-template-columns:repeat(3,1fr)}body{print-color-adjust:exact}details{display:none}}
+</style>
+<main>
+<header><span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="#edbf83"><path d="M11 1H21V6H26V11H31V21H26V26H21V31H11V26H6V21H1V11H6V6H11Z"/><circle cx="16" cy="16" r="7" fill="#20190f"/><circle cx="16" cy="16" r="3"/></svg>PUNOVERSE</span><a class="ir" href="index.html">Entrar al museo　↗</a></header>
+<h1>Puno en tres miradas</h1>
+<p class="intro">Sigue la talla en la piedra, asómate a la celosía y recorre una isla de totora.</p>
+<section>
+<article>
+<a href="index.html#arquitectura/arco?pieza=arquitectura-06"><figure><img src="comparativa/despues/p2.jpg" alt="Maqueta del Arco Deustua"></figure></a>
+<small>01　/　Piedra</small><h2>Arco Deustua</h2>
+<p>En <b>3D</b>, abre <b>Dovelas</b> y ubica la fecha sobre la curva. Elige <b>Reverso</b> para ver cómo cambia el relieve al otro lado del paso.</p>
+<div class="enlaces"><a href="index.html#arquitectura/arco?pieza=arquitectura-06">Abrir ficha ↗</a><a href="COMPARAR.html#arco">Antes y después</a></div>
+</article>
+<article>
+<a href="index.html#arquitectura/lemos?pieza=arquitectura-07"><figure><img src="comparativa/despues/p1.jpg" alt="Dos fachadas y el balcón de madera en la esquina"></figure></a>
+<small>02　/　Madera</small><h2>Balcón del Conde de Lemos</h2>
+<p>En <b>3D</b>, abre <b>Celosía</b> para observar los rombos de madera. Pulsa <b>Ménsulas</b> y mira cómo los soportes sostienen la esquina.</p>
+<div class="enlaces"><a href="index.html#arquitectura/lemos?pieza=arquitectura-07">Abrir ficha ↗</a><a href="COMPARAR.html#lemos">Antes y después</a></div>
+</article>
+<article>
+<a href="index.html#lago/uros?pieza=lago-01"><figure class="isla"><img src="comparativa/despues/p4.jpg" alt="Isla de totora con mirador, casas y embarcación amarilla"></figure></a>
+<small>03　/　Totora</small><h2>Islas de los Uros</h2>
+<p>Abre <b>3D · Isla y balsa</b>. Explora las viviendas y la embarcación turística. Cambia a <b>Balsa</b> y elige <b>Amarres</b> para ver los haces de totora.</p>
+<div class="enlaces"><a href="index.html#lago/uros?pieza=lago-01">Abrir ficha ↗</a><a href="COMPARAR.html#uros">Antes y después</a></div>
+</article>
+</section>
+<details><summary>Cómo moverte y escuchar a Ana María</summary>
+<p>Arrastra para girar y usa la rueda o dos dedos para ampliar. Pulsa <b>V</b> o el botón de la esquina para alternar entre maqueta y foto. Pulsa <b>Esc</b> para cerrar el visor y otra vez para regresar a la sala. Con <b>M</b> puedes buscar una pieza.</p>
+<p>En una ficha, toca <b>Ana María</b>. En <b>Menú → Preferencias</b> puedes mostrar las transcripciones, reducir el movimiento o elegir el recorrido fotográfico ligero.</p></details>
+<details><summary>Recorrido de tres minutos para la exposición</summary>
+<ol><li>Comienza en la <a href="index.html#arquitectura/catedral?pieza=arquitectura-01">Catedral</a>. Abre <b>3D → Portada</b> y compárala con la fotografía.</li><li>Busca <b>Arco</b> con la tecla M. Enseña el paso abierto, gira hasta el reverso y pulsa V.</li><li>En el <b>Balcón</b>, enseña las ménsulas y explica que se han representado dos fachadas.</li><li>En <b>Uros</b>, compara la isla interpretativa y la balsa natural. Vuelve al detalle anterior y muestra que se conserva su encuadre.</li></ol>
+<p>La guía técnica y las preguntas para el curso están en PRESENTACION.md. Para probar los QR con tu celular, sigue 00-EMPEZAR.txt.</p></details>
+<footer><span>Universidad Nacional del Altiplano de Puno　·　Ingeniería de Sistemas</span><span>5 salas　/　9 paradas　/　42 fichas</span></footer>
+</main></html>

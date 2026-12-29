@@ -1,0 +1,22 @@
+PUNOVERSE · Referencias fotográficas de la versión Lago, Fase 1
+Fotografías extraídas sin alteraciones del ZIP aportado. Se renombraron para identificar las vistas. Los archivos WebP corresponden a las versiones preparadas para el museo. Los enlaces llevan a las fichas de origen.
+
+fotos/01-Esquina-y-balcon.webp  ·  Balcón del Conde de Lemos
+Referencia principal. Muestra la esquina desde abajo, las dos caras del balcón y sus soportes.
+Archivo del museo  f17.webp  ·  2600 × 1950 píxeles
+Autoría  Omar Vega Ramos
+Origen  https://commons.wikimedia.org/wiki/File:Balc%C3%B3n_del_Conde_de_Lemos_en_Puno_01.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/02-Vista-de-calle.webp  ·  Calle Conde de Lemos
+Contexto de la calle. Solo se aprecia una parte del muro. El inmueble de enfrente no es el modelo solicitado.
+Archivo del museo  f5.webp  ·  1350 × 1800 píxeles
+Autoría  Omar Vega Ramos
+Origen  https://commons.wikimedia.org/wiki/File:Calle_Conde_de_Lemos_en_Puno.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Fuentes complementarias según el informe de modelado original
+- Omar Vega Ramos, [Balcón del Conde de Lemos en Puno 01](https://commons.wikimedia.org/wiki/File:Balc%C3%B3n_del_Conde_de_Lemos_en_Puno_01.jpg) y [Calle Conde de Lemos en Puno](https://commons.wikimedia.org/wiki/File:Calle_Conde_de_Lemos_en_Puno.jpg). Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [PROMPERÚ, guía de Puno](https://repositorio.promperu.gob.pe/server/api/core/bitstreams/6c80c1aa-867a-4ed0-bdc9-226076e0263e/content#page=10) y [Municipalidad Provincial de Puno, plan de desarrollo turístico](https://www.munipuno.gob.pe/descargas/transparencia/Ordenanzas%20Municipales/2009/OrdMun234-2009_1.pdf#page=31), identificación del cruce.
+- Vistas complementarias de consulta en [Airial](https://airial.travel/attractions/peru/puno/balc%C3%B3n-del-conde-de-lemos-XduqW355) y [Balcón Conde de Lemos](https://cynthia-tunegrita.blogspot.com/2010/03/balcon-del-conde-de-lemos-construida.html). Se contrastaron la caja de madera, el alero y las ventanas con la foto 01. No se integraron estas imágenes ni se dedujeron de ellas zonas ocultas.

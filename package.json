@@ -1,0 +1,25 @@
+{
+  "name": "punoverse",
+  "version": "1.2.0",
+  "description": "Museo virtual de Puno. Recorrido fotográfico, maquetas interactivas y acceso mediante QR.",
+  "main": "museo.js",
+  "scripts": {
+    "test": "node comprobar.cjs",
+    "build": "node build.cjs",
+    "start": "node servidor.cjs --abrir",
+    "modelos": "node taller3d/construir.mjs",
+    "verificar3d": "node taller3d/verificar.mjs"
+  },
+  "keywords": [],
+  "author": "CURASI ZEVALLOS HANDDY RONALD",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.170.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "jpeg-js": "^0.4.4"
+  }
+}

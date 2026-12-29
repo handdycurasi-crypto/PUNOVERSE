@@ -1,0 +1,31 @@
+PUNOVERSE · Referencias fotográficas de la versión Lago, Fase 1
+Fotografías extraídas sin alteraciones del ZIP aportado. Se renombraron para identificar las vistas. Los archivos WebP corresponden a las versiones preparadas para el museo. Los enlaces llevan a las fichas de origen.
+
+fotos/01-Frente.webp  ·  Arco Deustua · frente
+Fachada con figura, fecha y adornos. Referencia principal de proporciones.
+Archivo del museo  f15.webp  ·  1950 × 2600 píxeles
+Autoría  Jordan Israel
+Origen  https://commons.wikimedia.org/wiki/File:Arco_Deustua_-_Puno.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/02-Reverso.webp  ·  Arco Deustua · reverso
+Cara con escudo y placas. También muestra las construcciones laterales.
+Archivo del museo  f16.webp  ·  1800 × 1350 píxeles
+Autoría  Jordan Israel
+Origen  https://commons.wikimedia.org/wiki/File:Arco_Deustua_Puno.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/03-Conjunto.webp  ·  Arco Deustua y glorieta
+Relación del arco con sus apoyos laterales y la calle. Distingue los cables y los postes ajenos al monumento.
+Archivo del museo  f14.webp  ·  1800 × 1800 píxeles
+Autoría  Abelchristian111
+Origen  https://commons.wikimedia.org/wiki/File:El_Arco_Deustua%2C_un_monumento_de_orgullo_y_memoria_en_el_coraz%C3%B3n_de_Puno.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Fuentes complementarias según el informe de modelado original
+Las tres fotografías aportadas se estudiaron a resolución original. Se conserva la ficha de atribución completa en **FUENTES.txt**. Las láminas comparativas reproducen las fotos 01 y 02 a escala reducida junto al render, con atribución a Jordan Israel y licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Al redistribuir las láminas, conservar estos créditos y la licencia. La tercera imagen se usó para observación.
+- Jordan Israel, [frente](https://commons.wikimedia.org/wiki/File:Arco_Deustua_-_Puno.jpg) y [reverso](https://commons.wikimedia.org/wiki/File:Arco_Deustua_Puno.jpg), Wikimedia Commons.
+- Abelchristian111, [conjunto y glorieta](https://commons.wikimedia.org/wiki/File:El_Arco_Deustua%2C_un_monumento_de_orgullo_y_memoria_en_el_coraz%C3%B3n_de_Puno.jpg), Wikimedia Commons, CC BY-SA 4.0.
+- [MINCETUR, inventario turístico, ficha 954](https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954), descripción de la piedra, las dos medias glorietas y la fecha de la fachada. [Municipalidad Provincial de Puno, plan de desarrollo](https://www.munipuno.gob.pe/descargas/transparencia/Plan%20de%20Desarrollo%20Concertado/PDC_MPP.pdf#page=81), referencia complementaria a la fecha.
+- Consulta visual complementaria de vistas oblicuas del mismo arco en [Quechuas Inka Palace](https://www.hostelworld.com/st/hotels/p/83036/quechuas-inka-palace/) y [Jumbo Travel, fotografía histórica](https://www.jumbotravel.pe/es/el-arco-deustua-y-su-historia-en-puno). No se incorporan estas imágenes al paquete.

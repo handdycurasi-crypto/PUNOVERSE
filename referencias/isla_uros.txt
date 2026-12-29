@@ -1,0 +1,37 @@
+PUNOVERSE · Referencias fotográficas de la versión Lago, Fase 1
+Fotografías extraídas sin alteraciones del ZIP aportado. Se renombraron para identificar las vistas. Los archivos WebP corresponden a las versiones preparadas para el museo. Los enlaces llevan a las fichas de origen.
+
+fotos/01-Islas-y-canales.webp  ·  Balsa en los canales
+Vista de conjunto. Relación entre el borde de totora, las viviendas, los canales y las embarcaciones.
+Archivo del museo  f30.webp  ·  1800 × 1013 píxeles
+Autoría  H.dav.are
+Origen  https://commons.wikimedia.org/wiki/File:Traditional_reed_boat_in_the_Uros_floating_islands.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/02-Balsa-y-orilla.webp  ·  Balsa de los Uros
+Referencia de embarcación turística pintada y del borde de la isla. No presupongas que es la misma isla de la foto 01.
+Archivo del museo  f29.webp  ·  2600 × 1950 píxeles
+Autoría  Kataleya Torrsh
+Origen  https://commons.wikimedia.org/wiki/File:Bote_de_ca%C3%B1a_o_caballito_de_totora.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/03-Bahia-de-Puno.webp  ·  Bahía de Puno
+Contexto de luz y agua de la bahía. No es un plano de la isla.
+Archivo del museo  f33.webp  ·  1800 × 1200 píxeles
+Autoría  Carlillasa
+Origen  https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_del_lago_Titicaca_en_Puno.jpg
+Licencia  CC BY-SA 4.0  ·  https://creativecommons.org/licenses/by-sa/4.0/
+
+fotos/04-Lago-Titicaca.webp  ·  Lago Titicaca · vista del paisaje
+Referencia ambiental del agua y el horizonte. No corresponde necesariamente a la isla modelada.
+Archivo del museo  f35.webp  ·  1800 × 1212 píxeles
+Autoría  Pavel Špindler
+Origen  https://commons.wikimedia.org/wiki/File:Jezero_Titicaca_-_panoramio.jpg
+Licencia  CC BY 3.0  ·  https://creativecommons.org/licenses/by/3.0/
+
+
+Fuentes complementarias según el informe de modelado original
+El archivo FUENTES.txt reproduce las atribuciones, enlaces de origen y licencias de las cuatro fotografías del usuario. La lámina comparativa 12 incluye un recorte redimensionado de [Bote de caña o caballito de totora, de Kataleya Torrsh](https://commons.wikimedia.org/wiki/File:Bote_de_ca%C3%B1a_o_caballito_de_totora.jpg). La lámina se comparte bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Las demás fotografías se usaron para observación. Ninguna foto se aplicó como textura.
+- [Ministerio de Cultura del Perú, pueblo Uro](https://bdpi.cultura.gob.pe/pueblos/uro) y [Proyecto Qhapaq Ñan](https://qhapaqnan.cultura.pe/node/849). Contexto del pueblo y uso de la totora.
+- [Repositorio de la Universidad Nacional del Altiplano](https://repositorio.unap.edu.pe/server/api/core/bitstreams/6fa0d1a3-936a-415c-abf9-e2bf8958bec0/content#page=55). Referencia de las capas de raíces y esteras.
+- [Intrepid Travel](https://www.intrepidtravel.com/adventures/lake-titicaca-peru-homestay/), [Conde Travel](https://condetraveladventures.com/blog/where-is-lake-titicaca) y [SIWI](https://siwi.org/publications/supporting-the-inclusion-of-indigenous-peoples-in-transboundary-water-cooperation). Contraste visual de islas, distribución, bordes y canales.

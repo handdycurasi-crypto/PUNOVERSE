@@ -1,0 +1,129 @@
+PUNOVERSE   /   MUSEO VIRTUAL DE PUNO   /   LAGO 1.2
+Universidad Nacional del Altiplano de Puno · Ingeniería de Sistemas
+CURASI ZEVALLOS HANDDY RONALD
+
+
+ACCESO RÁPIDO
+
+Extrae el ZIP completo antes de empezar. Abre GUIA.html para ir directamente
+al Arco, al Balcón o a las islas de los Uros y ver las comparaciones.
+Para recorrer las cinco salas desde el inicio, abre index.html.
+
+
+PARA PRESENTAR EN TU LAPTOP
+
+1. Extrae todo el ZIP. Abre la carpeta PUNOVERSE.
+2. Haz doble clic en index.html y elige Chrome, Chromium o Firefox.
+3. Pulsa F11. Elige «Explorar el museo» y luego «Iniciar recorrido».
+4. Las ondas horizontales activan el ambiente del lago. Las barras
+   verticales activan la voz de Ana María. Ambos controles están arriba
+   a la derecha. Se pueden activar desde la portada o en cualquier sala.
+   Mueve el cursor sobre una pieza y haz clic para acercarte.
+
+La presentación está compilada. Para abrir index.html no necesitas internet,
+instalar paquetes ni abrir Visual Studio Code. La primera lectura del archivo
+puede tardar unos segundos. Las fuentes enlazadas sí requieren internet.
+
+
+LAGO 1.2  /  PRUEBA EN UN MINUTO
+
+1. Abre COMPARAR.html. Usa el deslizador para ver cómo cambió cada pieza.
+   Escoge Arco y luego Reverso. Pulsa Explorar en 3D para abrir la ficha.
+2. En la ficha pulsa 3D. Elige Reverso. Pulsa V para ver la fotografía
+   correspondiente. Pulsa V otra vez para recuperar la vista de la maqueta.
+3. Pulsa Esc dos veces. Con M busca Balcón del Conde de Lemos. En su
+   visor 3D prueba Celosía y Ménsulas. Busca Uros y elige «3D · Isla y balsa».
+   Pulsa Viviendas, luego Balsa y Amarres. Vuelve a Isla. Cada maqueta
+   conserva su propio encuadre hasta que sales de la ficha.
+4. Para la exposición abre index.html directamente. El comparador es
+   una herramienta aparte para ver los cambios sin alterar la portada.
+
+En Windows puedes extraer el ZIP con clic derecho y Extraer todo.
+El archivo INICIAR-WINDOWS.bat solo hace falta para el servidor de QR.
+
+
+PARA COMPROBAR LA LUZ, EL SONIDO Y LA VOZ
+
+1. En Arquitectura entra en la parada de la Catedral. Deja la cámara
+   quieta y observa las motas de luz y los reflejos de las ventanas.
+   El agua se ve con más amplitud en la sala Lago Titicaca.
+2. Activa las barras de la audioguía y escucha el relato principal.
+   Haz clic en el cuadro de la derecha para escuchar «La sirena del
+   charango». La campana de la izquierda se puede girar en el visor.
+3. También puedes pulsar el botón de Ana María en la ficha o el botón
+   de reproducción del visor. En Preferencias, «Reducir movimiento»
+   detiene el agua y las partículas. «Mostrar transcripciones» permite
+   leer la narración durante la visita.
+
+
+LA MEJOR RUTA PARA ENSEÑAR EL PROYECTO
+
+1. Pulsa M, busca «Arco Deustua» y abre la pieza principal.
+2. Arrastra la maqueta para ver la profundidad del arco. Pulsa «Foto»
+   para consultar la imagen real. V alterna foto y 3D dentro del visor.
+3. Cierra el visor y pulsa «360°». Cuando Puno360 termine de cargar,
+   pulsa «Click para iniciar» y arrastra para explorar la calle.
+4. Pulsa «Volver» para regresar a la ficha. «Volver a la sala» recupera
+   la posición de la cámara. Con la rueda puedes seguir hasta el Balcón.
+
+En Menú → Visitas 360° hay 18 recorridos externos de Puno360.
+Escribe «Yavarí» para ver el barco o «Taquile» para conocer la isla.
+Desde las paradas de la Catedral, el Arco, Sillustani y los Uros
+pulsa P para abrir la vista asociada. En la Catedral se ve la plaza.
+Las panorámicas requieren internet. Si una falla, pulsa «Abrir aparte».
+Puedes continuar con las maquetas y las fotos locales sin conexión.
+
+En Menú → Preferencias, deja «Recorrido fotográfico ligero» desactivado
+para ver las salas con volumen. Si el equipo es lento o carece de WebGL 2,
+activa esa opción para usar los recortes fotográficos.
+
+
+PARA MOSTRAR EL QR CON TU CELULAR
+
+1. Conecta los dos equipos a la misma red Wi-Fi privada. En Linux Mint abre
+   PUNOVERSE, haz clic derecho en el fondo y elige «Abrir en un terminal».
+2. Escribe la siguiente orden y pulsa Enter.
+
+   npm start
+
+3. Deja la terminal abierta. El panel de la laptop está en
+   http://127.0.0.1:5188/qr
+   Elige «Catedral de Puno» y la dirección Wi-Fi de la laptop.
+   Sin marcar la casilla puedes elegir cualquiera de las 9 paradas.
+   Marca «Elegir entre 18 visitas 360°» para cambiar el listado. Verifica
+   el nombre junto al QR. Las dos modalidades permiten imprimir en A4.
+4. Escanea el QR con la cámara del teléfono. Entrarás en la parada elegida.
+   Para presentar la portada en la laptop, pulsa «Abrir museo» o abre
+   http://127.0.0.1:5188/
+5. Al terminar, vuelve a la terminal y pulsa Ctrl+C.
+
+El servidor utiliza Node.js. No requiere npm install. También puedes ejecutar
+«bash iniciar-linux.sh» en Linux Mint o INICIAR-WINDOWS.bat en Windows.
+
+127.0.0.1 es la dirección de la propia máquina. En el teléfono usa el QR,
+que incluye la dirección de red de la laptop. Si cambia la IP, vuelve a
+generar el código. El panel permite imprimir un código o el grupo seleccionado.
+Si la red de la universidad aísla dispositivos, usa un punto de acceso
+privado que permita la comunicación y reinicia el servidor en esa red.
+
+
+CONTROLES
+
+Arrastre y rueda     Avance libre. Puedes detenerte entre dos piezas.
+Flechas ← y →        Cambio de parada o de pieza según la vista.
+M                    Menú, búsqueda, salas, guardados y preferencias.
+Esc                  Cierra el visor, el panel o la ficha actual.
+Foto                 Acercamientos, rueda, doble clic y gestos táctiles.
+3D                   Arrastra para girar, usa + y − o separa dos dedos para ampliar.
+V                    Alterna foto y maqueta si la pieza ofrece ambas.
+Información y piezas Relatos, fuentes y detalles de la colección.
+Volver a la sala     Recupera la vista del recorrido.
+
+En Preferencias prueba 15 % para una visita lenta o 30 % para una habitual.
+Activa «Reducir movimiento» si usas un proyector lento. El giro de maquetas
+requiere WebGL 2. Las fotos se pueden recorrer aunque falle el visor 3D.
+La audioguía incluye 47 grabaciones locales con la misma voz sintética
+de Ana María. El sonido del agua tiene un control independiente.
+
+Para ensayar, abre PRESENTACION.md. Para editar, consulta LEEME.md.
+Los créditos de las imágenes están en CREDITOS.md y en el visor.
