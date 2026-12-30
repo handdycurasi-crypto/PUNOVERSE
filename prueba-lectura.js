@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import {crearLectura} from './lectura.js'
-import {historias,pistaHistoria} from './historias.js'
+import {piezas} from './contenido.js'
+import {pasajesDe} from './coleccion.js'
 
 // npm test no requiere navegador. El reproductor de prueba permite terminar
 // cada pista de manera independiente y simular una denegación de autoplay.
 export async function comprobarLectura(){
- for(const [slug,pasajes] of Object.entries(historias)){
+ for(const o of piezas){
+  const pasajes=pasajesDe(o)
   let visible=-1,sonando=false
   const audio={
    play(){sonando=true;this.ended=false;return Promise.resolve()},
@@ -13,7 +15,7 @@ export async function comprobarLectura(){
    acabar(){this.ended=true;this.onended()},
    removeAttribute(){},load(){}
   }
-  const fuente=i=>pistaHistoria(slug,i)
+  const fuente=i=>pasajes[i].pista
   const lectura=crearLectura({audio,pasajes,fuente,mostrar:i=>{visible=i},progreso(){},estado(){}})
   function verificar(i,suena){
    assert.equal(visible,i);assert.equal(audio.src,fuente(i))

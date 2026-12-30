@@ -10,12 +10,14 @@ Abre GUIA.html para ir directamente
 al Arco, al Balcón o a las islas de los Uros y ver las comparaciones.
 Para recorrer las cinco salas desde el inicio, abre index.html.
 
-En Arquitectura abre la Catedral, el Arco o el Balcón. Arrastra hacia
-los lados para girar la maqueta. Baja con la rueda o toca «Desliza
-para conocer la historia». En el celular desliza el dedo hacia arriba.
+Al abrir cualquiera de las 42 fichas, Ana María presenta la pieza.
+Toca su retrato para detener la explicación o volver a escucharla.
+Arrastra hacia los lados para girar las piezas que tienen maqueta.
+Baja con la rueda o toca «Desliza para conocer la historia».
+En el celular desliza el dedo hacia arriba.
 
-Ana María empieza a leer al llegar a la historia. Puedes subir para
-pausar y volver a la maqueta. La fecha, la foto y el texto
+El pedestal tiene tres pasajes. Sube para volver a la pieza y baja
+para continuar la lectura. La fecha o tema, la imagen y el texto
 cambian al terminar cada audio. Toca el botón circular para pausar,
 continuar o repetir. Las flechas permiten elegir otro pasaje.
 Si el navegador bloquea el audio, pulsa «Activar voz». Las imágenes y
@@ -133,7 +135,7 @@ Volver a la sala     Recupera la vista del recorrido.
 En Preferencias prueba 15 % para una visita lenta o 30 % para una habitual.
 Activa «Reducir movimiento» si usas un proyector lento. El giro de maquetas
 requiere WebGL 2. Las fotos se pueden recorrer aunque falle el visor 3D.
-La audioguía incluye 56 grabaciones locales con la misma voz sintética
+La audioguía incluye 111 grabaciones locales con la misma voz sintética
 de Ana María. El sonido del agua tiene un control independiente.
 
 Para ensayar, abre PRESENTACION.md. Para editar, consulta LEEME.md.

@@ -93,7 +93,7 @@ export async function estudio(p,box,vigente,cerca=false,recordar=null,quiet=()=>
  pieza.scale.setScalar(factor);scene.add(pieza);pieza.updateMatrixWorld(true)
  // En la ficha, la maqueta se apoya en una base de piedra y bronce.
  // Se añade solamente al clon de esta vista para mantener libre el visor ampliado.
- const conBase=cerca&&['arco','catedral','lemos'].includes(n)
+ const conBase=cerca
  const partes=[]
  if(conBase){
   const recurso='arte/estuco.jpg'
@@ -250,7 +250,17 @@ export async function estudio(p,box,vigente,cerca=false,recordar=null,quiet=()=>
   fijar(dir,target,inicio.radio,escala*inicio.zoom,false)
  }else reset(false)
  window.addEventListener('resize',resize)
- return {reset,zoom,enfoque,estado:()=>({modelo:n,seleccion:selector,dir:camera.position.clone().sub(ctrl.target).normalize(),target:ctrl.target.clone(),escala:camera.zoom/inicio.zoom}),cerrar:()=>{
+ // Captura estática del modelo únicamente cuando la ficha carece de foto.
+ // El renderizador se comparte con el visor, sin retener el búfer WebGL.
+ let captura
+ function imagen(){
+  if(!captura&&activo&&vigente()){
+   renderer.render(scene,camera)
+   captura=canvas.toDataURL('image/webp',.88)
+  }
+  return captura
+ }
+ return {reset,zoom,enfoque,imagen,estado:()=>({modelo:n,seleccion:selector,dir:camera.position.clone().sub(ctrl.target).normalize(),target:ctrl.target.clone(),escala:camera.zoom/inicio.zoom}),cerrar:()=>{
   activo=false;detener();cancelAnimationFrame(ticket);quitar();window.removeEventListener('resize',resize)
   canvas.removeEventListener('wheel',rueda)
   for(const tipo of ['touchstart','touchmove','touchend','touchcancel'])canvas.removeEventListener(tipo,pinza)

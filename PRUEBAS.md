@@ -9,7 +9,7 @@ Se ensayó en Linux virtualizado con procesador AMD EPYC, Node.js 24.24.0, Chrom
 | Prueba | Resultado | Evidencia o alcance |
 |---|---|---|
 | Reinstalación | Correcto | npm ci y npm run build reprodujeron index.html y red.html sin diferencia de bytes. |
-| Integridad | Correcto | npm test verifica catálogo, hash de la Catedral, modelos, 28 fotos, 26 acercamientos de foto, 17 enfoques de maqueta, 56 pistas de voz, ambiente y recursos de ambas compilaciones. |
+| Integridad | Correcto | npm test verifica catálogo, hash de la Catedral, modelos, 28 fotos, 26 acercamientos de foto, 17 enfoques de maqueta, 42 presentaciones y 60 pasajes de voz, ambiente y recursos de ambas compilaciones. |
 | Historias de Arquitectura | Correcto | Se verificaron el acceso desde la maqueta con rueda, teclado y gesto vertical en pantalla táctil emulada, el inicio automático al llegar a la historia, el cambio de época, imagen y texto al finalizar cada pista, las flechas, la pausa, el regreso del visor y la repetición. Se ensayó el avance sin voz en un enlace directo. |
 | Modelos en uso | Correcto | npm run verificar3d lee los tres GLB con GLTFLoader, comprueba índices, normales, atributos finitos, dimensiones, referencias de textura y cabeceras de las imágenes integradas. El Arco dejó pasar nueve rayos en cada dirección y bloqueó los de control sobre la coronación. |
 | Validación independiente | Correcto | glTF Validator dio cero errores y cero advertencias en cada copia nueva. Hubo mensajes informativos por las dimensiones de algunas texturas. Véase MODELOS.md. |

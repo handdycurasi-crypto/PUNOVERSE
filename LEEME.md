@@ -75,6 +75,8 @@ En las pantallas pequeñas algunos complementos se abren desde la ficha o desde 
 | `plantilla.html`, `estilo.css` | Interfaz, animaciones, adaptación a pantallas y movimiento reducido. |
 | `contenido.js`, `fotografias.json`, `siluetas.js` | Fichas, narración, fuentes, encuadres y perfiles fotográficos. |
 | `atmosfera.js` | Ondas y reflejos, partículas, perspectiva y pausa de los efectos. |
+| `coleccion.js` | Vincula las 42 fichas con presentaciones, lecturas, imágenes y duraciones. |
+| `lectura.js` | Controla el avance y las pausas de la narración. |
 | `relatos.json` | Textos de las grabaciones de los 33 objetos y las 4 pistas adicionales. Cada clave es el nombre del MP3 sin extensión. |
 | `sol.js`, `sonido.js` | Relieve y aros del disco solar, atenuación del ambiente cuando habla la guía. |
 | `museo.js` | Salas, posición, interacción, búsqueda, favoritos, audio y preferencias. |
@@ -105,7 +107,7 @@ El comando opcional `npm run modelos` genera candidatos de chullpa y balsa en **
 
 ## Antes de una demostración
 
-- **Audio.** Las 56 narraciones de Ana María están en el proyecto. Hay una bienvenida, nueve relatos de parada, 33 relatos de piezas, cuatro pistas adicionales y nueve lecturas de los pedestales de Arquitectura. Al abrir un edificio, primero puedes girar la maqueta. Desplázate hacia abajo para ver la historia. La fecha, el texto y la fotografía avanzan con la narración. Al subir se pausa la lectura. Toca el botón circular para pausar, continuar o repetir. Si el navegador bloquea el sonido, la historia sigue avanzando en silencio. Con **Activar voz** escucharás el pasaje visible desde el principio. La aplicación baja el volumen del agua mientras habla la guía y la silencia al abrir una visita externa.
+- **Audio.** Ana María presenta cada pieza al entrar. En la carpeta de recursos se conservan 111 grabaciones de voz, incluidas las versiones originales. El recorrido usa 42 presentaciones y 60 pasajes distintos. Los detalles comparten dos capítulos con su parada. El pedestal cambia la fecha o el tema, el texto y la fotografía al terminar cada audio. Al subir se pausa la lectura. Toca el botón circular para pausar, continuar o repetir. Si el navegador bloquea el sonido, la historia sigue avanzando en silencio. Con **Activar voz** escucharás el pasaje visible desde el principio. La aplicación baja el volumen del agua mientras habla la guía y la silencia al abrir una visita externa.
 - **Rendimiento.** Las salas con volumen y el visor de maquetas utilizan WebGL 2. El modo ligero utiliza CSS y fotografías. Si el navegador no lo admite, continúa con la vista fotográfica. La fluidez depende del equipo y la aceleración gráfica disponible.
 - **Red.** El servidor usa el puerto 5188, la dirección local y las interfaces IPv4 privadas. Abre el servicio solo en una red de confianza durante la demostración. El panel QR se muestra en la misma computadora. Los enlaces de la red local caducan si se apaga el servidor o cambia la dirección.
 - **Datos.** El progreso y las preferencias se guardan en el navegador de cada equipo. El archivo local y el servidor pueden usar espacios de almacenamiento distintos.

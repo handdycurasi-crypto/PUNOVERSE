@@ -1,4 +1,4 @@
-// Una sola salida de audio por edificio. En la ruta normal, solo "ended"
+// Una sola salida de audio por ficha. En la ruta normal, solo "ended"
 // da paso a la próxima fecha. Los segundos de cada pista se usan sin voz.
 export function crearLectura({pasajes,fuente,mostrar,progreso,estado,conVoz=true,audio=new Audio()}){
  audio.preload='none'

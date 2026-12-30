@@ -530,19 +530,19 @@ progress{width:100%;height:6px;accent-color:#955132}
  100%{opacity:0;transform:translate3d(-.45vw,-17vh,0) rotate(69deg)}
 }
 .quiet #destellos,body:has(dialog[open]) #destellos{display:none}
-body.arquitectura #destellos i{color:#c08031}
-body.arquitectura #destellos{mask-image:linear-gradient(90deg,black 4%,#0008 23%,transparent 37%,transparent 63%,#0008 77%,black 96%)}
+body.enFicha #destellos i{color:#c08031}
+body.enFicha #destellos{mask-image:linear-gradient(90deg,black 4%,#0008 23%,transparent 37%,transparent 63%,#0008 77%,black 96%)}
 body.enMemoria #destellos{opacity:.26}
 @media(prefers-reduced-motion:reduce){#carga,#carga *{animation:none;transition:none}}
 
 /* Vista de la maqueta, con horizonte del Titicaca. */
-body.arquitectura #cabecera,#detalle.conHistoria{color:#462718;text-shadow:none}
-body.arquitectura #marca{text-shadow:none}
-body.arquitectura #cabecera:before{content:'';position:absolute;z-index:-1;inset:-8vh calc(-1 * var(--pad)) -28px;background:linear-gradient(#faf1df 24%,#faf0ddad 69%,transparent)}
-body.arquitectura :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente){border:1px solid #542b1973;background:#fffbf02b;color:#492818;backdrop-filter:none}
-body.arquitectura :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente):hover,body.arquitectura #sonido:is(.on,:hover),body.arquitectura #exhibicion #ana{background:#492819;color:#fff2da;border-color:#492819}
-body.arquitectura #exhibicion #ana:hover{background:#723f25}
-body.arquitectura :is(#cabecera,#exhibicion) button:focus-visible{outline-color:#995328}
+body.enFicha #cabecera,#detalle.conHistoria{color:#462718;text-shadow:none}
+body.enFicha #marca{text-shadow:none}
+body.enFicha #cabecera:before{content:'';position:absolute;z-index:-1;inset:-8vh calc(-1 * var(--pad)) -28px;background:linear-gradient(#faf1df 24%,#faf0ddad 69%,transparent)}
+body.enFicha :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente){border:1px solid #542b1973;background:#fffbf02b;color:#492818;backdrop-filter:none}
+body.enFicha :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente):hover,body.enFicha #sonido:is(.on,:hover),body.enFicha #exhibicion #ana{background:#492819;color:#fff2da;border-color:#492819}
+body.enFicha #exhibicion #ana:hover{background:#723f25}
+body.enFicha :is(#cabecera,#exhibicion) button:focus-visible{outline-color:#995328}
 #detalle.conHistoria{
  background:#f7ecd8;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
  scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#8b633a6b transparent;overflow-anchor:none
@@ -670,9 +670,9 @@ body.arquitectura :is(#cabecera,#exhibicion) button:focus-visible{outline-color:
 }
 #activarHistoria{margin-top:35px;padding:7px 0;border-bottom:1px solid currentColor;font-size:14px}
 @media(max-width:760px){#destellos i{width:calc(var(--tam) * 1.45);height:calc(var(--tam) * 1.45)}#destellos i:nth-child(3n){display:none}}
-body.arquitectura #sala{visibility:hidden;filter:none}
-body.arquitectura #destellos{clip-path:inset(12% 0 24%)}
-body.arquitectura #herramientas #agua:hover{color:#713c1c}
+body.enFicha #sala{visibility:hidden;filter:none}
+body.enFicha #destellos{clip-path:inset(12% 0 24%)}
+body.enFicha #herramientas #agua:hover{color:#713c1c}
 #destellos .cruz,#destellos .rombo{width:clamp(14px,calc(var(--tam) * 1.32),34px);height:clamp(14px,calc(var(--tam) * 1.32),34px)}
 #destellos .cruz{--brillo:.76!important}
 @media(max-width:460px) and (orientation:portrait){
@@ -707,3 +707,10 @@ body.arquitectura #herramientas #agua:hover{color:#713c1c}
  #textoHistoria{font-size:14px}
  .pasajes{min-height:39px}
 }
+
+/* El mismo pedestal para originales fotográficos y estudios tridimensionales. */
+#imagenHistoria.estudio{background:radial-gradient(ellipse at center,#fff0d5,#d5ad7b)}
+#imagenHistoria.estudio img{object-fit:contain;padding-block:4% 8%}
+.conHistoria #ampliar .marco{max-width:100%;padding:clamp(4px,.45vw,9px)}
+#ana[aria-pressed=true] img{outline:2px solid #cf8f36;outline-offset:1px}
+#ana.pendiente img{outline:2px solid #904e19;outline-offset:1px}

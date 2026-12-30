@@ -2,11 +2,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const read=f=>fs.readFileSync(f,'utf8')
 async function comprobar(){
- const {salas,paradas,piezas,puntos,guias}=await import('./contenido.js')
+ const {salas,paradas,piezas,puntos,guias,origen}=await import('./contenido.js')
  const {detalles,correspondencias}=await import('./encuadres.js')
- const {historias,pistaHistoria}=await import('./historias.js')
- const edificios=paradas.filter(p=>p.sala.id==='arquitectura')
- assert.deepEqual(Object.keys(historias).sort(),edificios.map(p=>p.slug).sort())
+ const {presentacion,pasajesDe}=await import('./coleccion.js')
  const conservar=require('node:crypto').createHash('sha256').update(fs.readFileSync('modelos/catedral.glb')).digest('hex')
  assert.equal(conservar,'4517a1bc79aa23347137329adf7d82064f736356931dd705f7e2928672d47ad3','Ha cambiado la Catedral de referencia')
  let cuantas=0
@@ -57,17 +55,28 @@ async function comprobar(){
   assert(html.indexOf('id="exhibicion"')<html.indexOf('id="memoria"'))
   assert(html.includes('aria-controls="memoria"')&&html.includes('aria-controls="exhibicion"'))
  }
- const narraciones=new Set()
- for(const p of edificios){
-  const lista=historias[p.slug]
-  assert.equal(lista.length,3,p.titulo)
-  assert(new Set(lista.map(h=>h.foto)).size>=2)
-  for(const [indicePasaje,h] of lista.entries()){
-   const archivo='arte/'+pistaHistoria(p.slug,indicePasaje)
-   const grabacion=fs.readFileSync(archivo)
-   assert(grabacion.length>45000&&pagina.includes(archivo)&&local.includes(archivo),archivo)
-   narraciones.add(require('node:crypto').createHash('sha256').update(grabacion).digest('hex'))
-   assert(h.epoca&&h.titulo&&h.texto.length>90&&h.pie)
+ const entradas=new Set(),narraciones=new Set()
+ const comprobarPista=(h,coleccion)=>{
+  const archivo='arte/'+h.pista
+  const grabacion=fs.readFileSync(archivo)
+  assert(grabacion.length>21000&&pagina.includes(archivo)&&local.includes(archivo),archivo)
+  coleccion.add(require('node:crypto').createHash('sha256').update(grabacion).digest('hex'))
+ }
+ for(const o of piezas){
+  const p=origen(o),intro=presentacion(o),lista=pasajesDe(o)
+  assert(intro.texto.length>50,o.titulo)
+  comprobarPista(intro,entradas)
+  assert.equal(lista.length,3,o.titulo)
+  assert.equal(new Set([intro,...lista].map(h=>h.pista)).size,4,o.id)
+  assert.equal(new Set([intro,...lista].map(h=>h.texto)).size,4,o.id)
+  assert(new Set(lista.map(h=>h.foto)).size>=2,o.id)
+  assert.equal(!!lista[0].modelo,!o.fotos.length,o.id)
+  for(const [i,h] of lista.entries()){
+   if(i>0)assert(lista[i-1].modelo||h.foto!==lista[i-1].foto||h.aumento!==lista[i-1].aumento,'Se repite el encuadre de '+o.titulo)
+  }
+  for(const h of lista){
+   comprobarPista(h,narraciones)
+   assert(h.epoca&&h.titulo&&h.texto.length>25&&h.pie)
    assert(Number.isFinite(h.duracion)&&h.duracion>0,h.titulo)
    assert(p.fotos.includes(h.foto)&&fotos[h.foto]?.by)
    if(h.zona)assert(puntos[h.foto]?.some(([nombre])=>nombre===h.zona))
@@ -77,8 +86,10 @@ async function comprobar(){
    }
   }
  }
- assert.equal(narraciones.size,9,'Cada pasaje necesita una lectura diferente')
- console.log('Correcto · 3 pedestales, 9 pasajes ilustrados y 9 lecturas de Ana María.')
+ assert.equal(entradas.size,42)
+ assert.equal(narraciones.size,60)
+ assert.equal(new Set([...entradas,...narraciones]).size,102)
+ console.log('Correcto · 42 presentaciones de Ana María y 42 pedestales con tres pasajes cada uno. Hay 60 pasajes distintos.')
  const {comprobarLectura}=await import('./prueba-lectura.js')
  await comprobarLectura()
  console.log('Correcto · inicio automático, sincronización, pausa, cierre y avance sin sonido.')

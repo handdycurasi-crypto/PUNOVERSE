@@ -1,9 +1,9 @@
 import {bienvenida} from './bienvenida.js'
 import {crearLectura} from './lectura.js'
-import {historias,pistaHistoria} from './historias.js'
+import {presentacion,pasajesDe} from './coleccion.js'
 import {detalles,correspondencias} from './encuadres.js'
 import relatos from './relatos.json'
-import {salas,paradas,piezas,origen,guias,puntos as acercamientos} from './contenido.js'
+import {salas,paradas,piezas,origen,puntos as acercamientos} from './contenido.js'
 import {perfiles} from './siluetas.js'
 import {crearSol} from './sol.js'
 import {atmosfera} from './atmosfera.js'
@@ -36,7 +36,7 @@ let quiet=lee('museo.pausa',match.matches),cc=lee('museo.cc',false),timer,slide=
 const poses=new Map()
 let retorno=null
 let vozEnVisor=false,regresando=false,voz=false,narra=null,speaking=null,vozId=0,lastTip,gesto,clickLibre=true,lista=[]
-let lectura=null,vozHistorias=true,enMemoria=false
+let lectura=null,vozHistorias=true,enMemoria=false,vozPendiente=false
 const mobile=()=>innerWidth/innerHeight<.94
 function aviso(t){clearTimeout(timer);$('aviso').textContent=t;$('aviso').hidden=false;timer=setTimeout(()=>$('aviso').hidden=true,2700)}
 const aire=atmosfera(escenario,pared,asset)
@@ -60,15 +60,16 @@ function header(){
 function audioUI(){
  const enCurso=lectura?.activa,conVoz=lectura?.audible
  ambiente.voces(!!speaking||!!(enCurso&&conVoz))
- const enHistoria=lectura&&!speaking
+ const enHistoria=lectura&&enMemoria&&!speaking
  $('activarHistoria').hidden=!enHistoria||conVoz
- const activa=enHistoria?conVoz:voz
- const titulo=enHistoria?(activa?'Silenciar historia':'Activar voz de Ana María'):(activa?'Desactivar audioguía':'Activar audioguía')
+ const activa=lectura?(enMemoria?conVoz:vozHistorias&&!vozPendiente):voz
+ const titulo=activa?'Silenciar a Ana María':'Activar voz de Ana María'
  boton('sonido',icon(activa?'sonido':'mute'),()=>{
-  if(enHistoria){
+  if(lectura){
    vozHistorias=!activa
-   if(!vozHistorias)voz=false
+   if(!vozHistorias){voz=false;silencio()}
    lectura.voz(vozHistorias)
+   if(vozHistorias&&!enMemoria)guiar()
    return
   }
   voz=!activa
@@ -89,9 +90,11 @@ function audioUI(){
  }
  const ana=$('ana')
  if(ana){
-  const texto=speaking?'Detener voz':enHistoria&&!conVoz?'Activar voz':'Ana María'
+  const texto=lectura&&!activa&&!speaking?'Activar voz':'Ana María'
   ana.innerHTML='<img src="'+asset('ana-maria.webp')+'" alt="">'+texto+icon(speaking?'pause':enHistoria&&conVoz?simbolo:'play')
-  ana.title=enHistoria&&!enMemoria?'Conocer la historia con Ana María':enHistoria&&conVoz?accion+' con Ana María':texto
+  ana.title=speaking?'Detener voz de Ana María':enHistoria&&conVoz?accion+' con Ana María':'Escuchar a Ana María'
+  ana.setAttribute('aria-pressed',String(!!speaking))
+  ana.classList.toggle('pendiente',vozPendiente)
   ana.setAttribute('aria-label',ana.title)
  }
  const control=$('guiaVisor')
@@ -109,20 +112,25 @@ function subtitulo(texto,forzar=false){
  }
 }
 function silencio(){
- ++vozId
+ ++vozId;vozPendiente=false
  if(narra){narra.onended=narra.onerror=null;narra.pause();narra=null}
  speaking=null;subtitulo('');audioUI()
 }
 // Una grabación local por pieza. Al cambiar de objeto se descartan las
 // respuestas tardías de la reproducción anterior, incluso si la red va lenta.
 function hablar(texto,file){
- if(!visor.open)lectura?.pausar()
+ if(!visor.open&&enMemoria){irAHistoria(false);lectura?.ocultar(true)}
  silencio()
  const id=vozId,src=asset(file)
  vozEnVisor=visor.open
- function fallo(){
+ function fallo(error){
   if(id!==vozId)return
   silencio()
+  if(error?.name==='NotAllowedError'){
+   vozPendiente=true;audioUI()
+   aviso('Toca a Ana María para escuchar la explicación')
+   return
+  }
   const turno=vozId
   subtitulo('Audio no disponible. '+texto,true)
   setTimeout(()=>{if(turno===vozId)subtitulo('')},Math.max(8000,texto.length*65))
@@ -137,19 +145,14 @@ function hablar(texto,file){
 const baseAudio=p=>p.slug==='arco'?'deustua':p.slug
 function guiar(o=O||P){
  if(!o)return
- if(o.principal)hablar(guias[o.slug],baseAudio(o)+'-resumen.mp3')
- else hablar(relatos[o.id],o.id+'.mp3')
+ const {texto,pista}=presentacion(o)
+ hablar(texto,pista)
 }
 function toggleGuia(){
  if(speaking){silencio();return}
- if(lectura){
-  if(!enMemoria){
-   if(!lectura.audible){vozHistorias=true;lectura.voz(true)}
-   irAHistoria(true)
-  }else tocarHistoria()
-  return
- }
- voz=true;guiar()
+ if(enMemoria){tocarHistoria();return}
+ if(lectura&&!lectura.audible){vozHistorias=true;lectura.voz(true)}
+ guiar()
 }
 function url(hash=''){try{history.replaceState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''))}catch{}}
 function clean(){
@@ -192,6 +195,7 @@ let serial=0,espacio=null,guiaDetalle=null,ticketVista=0
 function limpiarDetalle(){ticketVista++;guiaDetalle?.cerrar();guiaDetalle=null}
 function retirar(){espacio?.cerrar();espacio=null;sala.classList.remove('tresD','cargando');for(let a of lista){delete a.real;a.b.removeAttribute('style');a.b.setAttribute('aria-label',a.o.titulo)}}
 function obra(o,detalle=false){
+ if(!o.fotos.length)o=origen(o)
  const pf=perfiles[o.perfil]
  if(!pf)return '<span class="marco" style="--ratio:'+fotos[o.fotos[0]].w/fotos[o.fotos[0]].h+'"><img alt="" draggable="false" src="'+img(o.fotos[0])+'"></span>'
  const [n,w,h,[x,y,a,b],d]=pf,clip='c'+(++serial)
@@ -339,7 +343,7 @@ window.addEventListener('resize',()=>{if(S)draw()})
 // El pedestal comparte la ficha y su visor. La navegación de sala se mantiene independiente.
 function retirarHistoria(){
  lectura?.cerrar();lectura=null;enMemoria=false
- body.classList.remove('arquitectura','enMemoria')
+ body.classList.remove('enFicha','enMemoria')
  detalle.classList.remove('conHistoria')
  detalle.scrollTo({top:0,behavior:'instant'})
 }
@@ -375,7 +379,9 @@ detalle.addEventListener('scroll',()=>{
  enMemoria=abajo
  body.classList.toggle('enMemoria',abajo)
  if(abajo&&speaking)silencio()
+ vozPendiente=false
  ocultarHistoria()
+ audioUI()
 },{passive:true})
 function tocarHistoria(){
  if(!lectura)return
@@ -385,18 +391,18 @@ function tocarHistoria(){
 }
 // El texto y su audio se detienen juntos cuando el visitante mira otra vista.
 function ocultarHistoria(){
- lectura?.ocultar(!enMemoria||document.hidden||visor.open||cajon.open||en360())
+ lectura?.ocultar(!enMemoria||document.hidden||visor.open||cajon.open||en360()||!!speaking)
 }
 document.addEventListener('visibilitychange',ocultarHistoria)
 const observarDialogos=new MutationObserver(ocultarHistoria)
 for(const dialogo of [visor,cajon,$('panorama')])observarDialogos.observe(dialogo,{attributes:true,attributeFilter:['open']})
 function colocarHistoria(o,reproducir){
- const el=$('historia'),lista=o.principal&&historias[o.slug]
- detalle.classList.toggle('conHistoria',!!lista)
- el.hidden=!lista
- if(!lista)return
- body.classList.add('arquitectura')
+ const el=$('historia'),p=origen(o),lista=pasajesDe(o)
+ detalle.classList.add('conHistoria')
+ el.hidden=false
+ body.classList.add('enFicha')
  $('nombreHistoria').textContent=o.titulo
+ $('subirHistoria').lastChild.textContent=o.modelo?'Volver a la pieza':'Volver a la fotografía'
  let indice=-1,origenGesto=null
  const foto=$('imagenHistoria'),imagen=$('documentoHistoria')
  const fuente=$('fuenteHistoria'),leer=$('leerHistoria'),grabado=el.querySelector('.grabado')
@@ -409,8 +415,10 @@ function colocarHistoria(o,reproducir){
   if(e.detail===1&&getSelection()?.toString())return
   tocarHistoria()
  }
- fuente.href=o.url;fuente.textContent=o.fuente+' ↗'
- fuente.setAttribute('aria-label','Fuente histórica de '+o.titulo+' en '+o.fuente+' (nueva pestaña)')
+ fuente.href=p.url;fuente.title=p.fuente
+ const entidad=p.fuente.split(' · ')[0]
+ fuente.textContent=(entidad==='Ministerio de Cultura'?'Cultura':entidad)+' ↗'
+ fuente.setAttribute('aria-label','Fuente de '+p.titulo+' en '+p.fuente+' (nueva pestaña)')
  foto.querySelector('i').innerHTML=icon('full')
  const mostrar=i=>{
   const animar=indice!==-1&&indice!==i&&!quiet
@@ -419,6 +427,8 @@ function colocarHistoria(o,reproducir){
   $('epoca').textContent=h.epoca
   $('tituloHistoria').textContent=h.titulo
   $('textoHistoria').textContent=h.texto
+  foto.classList.remove('estudio')
+  foto.toggleAttribute('data-modelo',!!h.modelo)
   $('pieHistoria').textContent=h.pie
   $('numeroHistoria').textContent=num(indice+1)+' / '+num(lista.length)
   imagen.src=img(h.foto);imagen.alt=h.pie
@@ -426,6 +436,7 @@ function colocarHistoria(o,reproducir){
   imagen.style.transform='scale('+(h.aumento||1)+')'
   foto.setAttribute('aria-label','Ampliar foto · '+h.pie)
   foto.title=h.pie+' · '+fotos[h.foto].by+' · '+fotos[h.foto].lic
+  if(h.modelo&&guiaDetalle)mostrarEstudio(o)
   grabado.scrollTop=0
   if(animar)for(const pieza of [imagen,grabado]){
    pieza.getAnimations().forEach(a=>a.cancel())
@@ -440,7 +451,8 @@ function colocarHistoria(o,reproducir){
  boton('historiaSiguiente',icon('ir'),()=>cambiarPasaje(1))
  foto.onclick=()=>{
   const h=lista[indice]
-  mostrarFoto(o,o.fotos.indexOf(h.foto),h.zona)
+  if(foto.classList.contains('estudio')){mostrarModelo(o);return}
+  mostrarFoto(p,p.fotos.indexOf(h.foto),h.zona)
  }
  // En el pedestal las flechas recorren su historia. Fuera de él cambian de pieza.
  el.onkeydown=e=>{
@@ -464,7 +476,7 @@ function colocarHistoria(o,reproducir){
   }
  }
  lectura=crearLectura({
-  pasajes:lista,fuente:i=>asset(pistaHistoria(o.slug,i)),conVoz:vozHistorias,
+  pasajes:lista,fuente:i=>asset(lista[i].pista),conVoz:vozHistorias,
   mostrar,estado:audioUI,
   progreso:f=>leer.style.setProperty('--avance',Math.min(1,f)*360+'deg')
  })
@@ -482,10 +494,12 @@ function abrir(o,b,reproducir=true){
   cancelAnimationFrame(raf);raf=0;target=pos;P=p
  }else if(p!==P||body.classList.contains('intro'))entrar(p.sala,p,false)
  if(o!==O)poses.clear()
- if(!o.fotos.length){if(!O)abrir(p,null,false);mostrarModelo(o);return}
+ const continua=narra&&!vozEnVisor&&speaking===presentacion(o).texto&&reproducir&&vozHistorias
  limpiarDetalle()
  if(!O)focusPrev=b||document.activeElement
- retirarHistoria();silencio();target=pos;O=o;vistas.add(P.ruta);save('puno.visita.1',[...vistas]);url(P.ruta+'?pieza='+o.id)
+ retirarHistoria()
+ if(!continua)silencio()
+ target=pos;O=o;vistas.add(P.ruta);save('puno.visita.1',[...vistas]);url(P.ruta+'?pieza='+o.id)
  const r=(espacio?.activa?b:b?.querySelector('.pieza'))?.getBoundingClientRect()
  $('rotulo').hidden=true;sala.inert=true;body.dataset.vista='pieza';detalle.hidden=false
  detalle.scrollTop=0;colocarHistoria(o,reproducir)
@@ -493,14 +507,14 @@ function abrir(o,b,reproducir=true){
  caja.innerHTML='<button id="ampliar" aria-label="Ampliar fotografía">'+obra(o,true)+'</button>'
  $('ampliar').onclick=()=>mostrarFoto(o)
  const f=$('ampliar').getBoundingClientRect()
- const enVolumen=o.modelo&&o.principal&&S.i<3&&!lee('puno.foto',false)
+ const enVolumen=usarModelo(o)
  if(enVolumen)enfocarModelo(o)
  if(!quiet&&r&&r.width>1){
   const x=r.x+r.width/2-f.x-f.width/2,y=r.y+r.height/2-f.y-f.height/2,k=Math.min(.94,r.height/f.height)
   caja.animate([{transform:'translate('+x+'px,'+y+'px) scale('+k+')'},{transform:'none'}],{duration:790,easing:'cubic-bezier(.2,.7,.16,1)'})
  }else if(!quiet)caja.animate([{opacity:.15,transform:'scale(.88)'},{opacity:1,transform:'none'}],{duration:490})
  $('datos').innerHTML='<div class="small">'+S.titulo+'　/　'+num(S.paradas.indexOf(P)+1)+'</div><h2>'+o.titulo+'</h2><div class="acciones">'+btn('guardar','','circulo','Guardar pieza')+btn('compartir',icon('share'),'circulo','Compartir enlace')+btn('ana','','glass')+'</div>'
- $('centro').innerHTML=btn('foto',icon('lupa')+'Foto','glass','Foto completa')+(o.modelo?btn('modelo',icon('cub')+(o.alternativo?'3D · Isla y balsa':'3D'),'glass','Ampliar maqueta 3D'):'')
+ $('centro').innerHTML=btn('foto',icon('lupa')+(o.fotos.length?'Foto':'Contexto'),'glass',o.fotos.length?'Foto completa':'Fotografías de '+p.titulo)+(o.modelo?btn('modelo',icon('cub')+(o.alternativo?'3D · Isla y balsa':'3D'),'glass','Ampliar maqueta 3D'):'')
  if(ver360(p)&&o.principal){
   $('centro').insertAdjacentHTML('beforeend',btn('tourFicha',globo+'360°','glass','Vista 360° · '+ver360(p).lugar))
   $('tourFicha').onclick=()=>visitaPanoramica(p)
@@ -514,10 +528,11 @@ function abrir(o,b,reproducir=true){
  boton('info','Información y piezas '+icon('info'),ficha)
  boton('anterior',icon('volver'),()=>cambiar(-1),'Pieza anterior');boton('siguiente',icon('ir'),()=>cambiar(1),'Pieza siguiente')
  header();if(b||focusPrev!==body)$('back').focus({preventScroll:true})
- if(!lectura&&voz&&reproducir)guiar()
+ // Aprovechar el clic del visitante. La carga de la maqueta es independiente.
+ if(reproducir&&vozHistorias&&!continua)guiar(o)
 }
 function cambiar(d){
- let l=S.paradas.flatMap(v=>v.piezas.filter(o=>o.fotos.length)),n=l[(l.indexOf(O)+d+l.length)%l.length]
+ let l=S.paradas.flatMap(v=>v.piezas),n=l[(l.indexOf(O)+d+l.length)%l.length]
  abrir(n)
 }
 function cerrar(){
@@ -555,12 +570,12 @@ function ficha(){
  const p=P,o=O,extra=baseAudio(p)+'-pista',local=o.principal&&relatos[extra]
  panel('Ficha de sala','<h2>'+o.titulo+'</h2>'+(o.principal?'<h3>'+p.pregunta+'</h3>':'')+'<p>'+o.texto+'</p>'+(o.principal?'<p>'+p.contexto+'</p>':'<button class="line" id="verParada">Ver '+p.titulo+icon('ir')+'</button>')+
   (o.nota?'<p class="nota">'+o.nota+'</p>':'')+
-  '<details><summary>Escuchar y leer el relato</summary><p>'+(o.principal?guias[p.slug]:relatos[o.id])+'</p>'+btn('leer',icon('sonido')+' Reproducir','oscuro')+(local?btn('pista','Otra pista','line'):'')+'</details><p>'+ext(p.url,p.fuente)+'</p>'+
+  '<details><summary>Escuchar y leer el relato</summary><p>'+presentacion(o).texto+'</p>'+btn('leer',icon('sonido')+' Reproducir','oscuro')+(local?btn('pista','Otra pista','line'):'')+'</details><p>'+ext(p.url,p.fuente)+'</p>'+
   '<h3>En esta parada</h3>'+p.piezas.filter(v=>v!==o&&!v.principal).map(row).join('')+
   '<p class="nota">Las fotografías documentan el lugar o la práctica. Las maquetas y los estudios 3D son interpretaciones didácticas.</p>')
  if($('verParada'))$('verParada').onclick=()=>abrir(p)
- $('leer').onclick=()=>{cajon.close();voz=true;guiar(o)}
- if(local)$('pista').onclick=()=>{cajon.close();voz=true;hablar(relatos[extra],extra+'.mp3')}
+ $('leer').onclick=()=>{cajon.close();guiar(o)}
+ if(local)$('pista').onclick=()=>{cajon.close();hablar(relatos[extra],extra+'.mp3')}
  conectar()
 }
 function indice360(){
@@ -603,7 +618,7 @@ function menu(){
  }
 }
 function ajustes(){
- panel('Preferencias',btn('indice',icon('volver')+'Menú','line')+'<h2>Recorrido</h2><label class="item">Recorrido fotográfico ligero<input type="checkbox" id="ligero"></label><label for="sens">Sensibilidad · <b id="nivel">'+sens+' %</b></label><input type="range" id="sens" min="10" max="100" value="'+sens+'"><label class="item">Reducir movimiento<input id="pausar" type="checkbox"></label><label class="item">Mostrar transcripciones<input id="subtit" type="checkbox"></label>'+btn('reset','Restablecer sensibilidad','line')+'<h3>Controles</h3><p>Arrastra o desliza la rueda para recorrer la sala. Las flechas pasan de una parada a otra. Pulsa una pieza para verla de cerca. Esc cierra la vista activa. La tecla M abre el menú.</p><p>La audioguía se activa con el botón de sonido. Ana María narra todas las piezas. Las ondas horizontales activan el sonido del agua. Al reducir el movimiento se detienen las partículas y las olas.</p><label for="aguaVol">Sonido del lago · <b id="nivelAgua"></b></label><input type="range" min="0" max="100" id="aguaVol">'+btn('reinicio','Reiniciar el progreso de visita','line'))
+ panel('Preferencias',btn('indice',icon('volver')+'Menú','line')+'<h2>Recorrido</h2><label class="item">Recorrido fotográfico ligero<input type="checkbox" id="ligero"></label><label for="sens">Sensibilidad · <b id="nivel">'+sens+' %</b></label><input type="range" id="sens" min="10" max="100" value="'+sens+'"><label class="item">Reducir movimiento<input id="pausar" type="checkbox"></label><label class="item">Mostrar transcripciones<input id="subtit" type="checkbox"></label>'+btn('reset','Restablecer sensibilidad','line')+'<h3>Controles</h3><p>Arrastra o desliza la rueda para recorrer la sala. Las flechas pasan de una parada a otra. Pulsa una pieza para verla de cerca. Esc cierra la vista activa. La tecla M abre el menú.</p><p>Ana María presenta cada pieza al abrirla. Toca su retrato para repetir la explicación o desliza hacia abajo para escuchar la historia. El botón de sonido activa o silencia la voz. Las ondas horizontales activan el sonido del agua. Al reducir el movimiento se detienen las partículas y las olas.</p><label for="aguaVol">Sonido del lago · <b id="nivelAgua"></b></label><input type="range" min="0" max="100" id="aguaVol">'+btn('reinicio','Reiniciar el progreso de visita','line'))
  $('indice').onclick=menu;$('pausar').checked=quiet;$('subtit').checked=cc
  $('pausar').onchange=e=>{quiet=e.target.checked;save('museo.pausa',quiet);motion();header()}
  $('subtit').onchange=e=>{cc=e.target.checked;save('museo.cc',cc);subtitulo(speaking)}
@@ -623,7 +638,8 @@ function creditos(){
 let liberar=()=>{},avanzaFoto,actualVisor=0
 function ventanaBase(o,modo,tools='',cambio=null,modelo=false){
  limpiarDetalle()
- liberar();liberar=()=>{};avanzaFoto=null;actualVisor++;silencio()
+ liberar();liberar=()=>{};avanzaFoto=null;actualVisor++
+ if(vozEnVisor&&speaking)silencio()
  $('variantes').hidden=true
  $('modo').textContent=modo;$('vt').textContent=o.titulo
  ventana.replaceChildren()
@@ -634,12 +650,26 @@ function ventanaBase(o,modo,tools='',cambio=null,modelo=false){
  alternar.onclick=cambio
  alternar.setAttribute('aria-label',modelo?'Ver fotografía completa':'Ver maqueta 3D')
  if(!visor.open)visor.showModal()
- $('guiaVisor').onclick=()=>{if(speaking){silencio();return}voz=true;guiar(o)}
- if(voz&&!o.fotos.length)guiar(o)
- else audioUI()
+ $('guiaVisor').onclick=()=>{if(speaking){silencio();return}guiar(o)}
+ subtitulo(speaking)
+ audioUI()
 }
-visor.onclose=()=>{if(visor.open)return;if(vozEnVisor)silencio();$('mandos').replaceChildren();actualVisor++;liberar();liberar=()=>{};ventana.replaceChildren();avanzaFoto=null
- if(O?.principal&&O.modelo&&S.i<3&&!lee('puno.foto',false)&&!guiaDetalle)enfocarModelo(O)
+visor.onclose=()=>{if(visor.open)return;if(vozEnVisor)silencio();ocultarHistoria();$('mandos').replaceChildren();actualVisor++;liberar();liberar=()=>{};ventana.replaceChildren();avanzaFoto=null
+ subtitulo(speaking)
+ if(usarModelo(O)&&!guiaDetalle)enfocarModelo(O)
+}
+const usarModelo=o=>o?.modelo&&(!o.fotos.length||!lee('puno.foto',false))
+// El primer pasaje de los estudios sin foto muestra la pieza real del visor.
+// Si no hay WebGL se conserva la foto contextual con su pie de foto.
+function mostrarEstudio(o){
+ if(!guiaDetalle||!$('imagenHistoria').hasAttribute('data-modelo'))return
+ const vista=guiaDetalle.imagen()
+ if(!vista)return
+ const foto=$('imagenHistoria'),imagen=$('documentoHistoria')
+ foto.classList.add('estudio');imagen.src=vista;imagen.alt=o.titulo
+ foto.title='Abrir modelo 3D · '+o.titulo
+ foto.setAttribute('aria-label',foto.title)
+ $('pieHistoria').textContent=o.titulo+' · Estudio 3D'
 }
 async function enfocarModelo(o){
  const id=++ticketVista,el=$('foco')
@@ -647,7 +677,7 @@ async function enfocarModelo(o){
  el.innerHTML='<div class="verModelo" id="enMano" aria-label="Arrastra para girar '+o.titulo+'"><span>Preparando vista 3D…</span></div>'
  try{
   let ctrl=await estudio(o,$('enMano'),vigente,true,null,()=>quiet)
-  if(vigente())guiaDetalle=ctrl;else ctrl?.cerrar()
+  if(vigente()){guiaDetalle=ctrl;mostrarEstudio(o)}else ctrl?.cerrar()
  }catch(e){
   if(!vigente())return
   el.innerHTML='<button id="ampliar" aria-label="Ver fotografía">'+obra(o,true)+'</button>'
@@ -655,6 +685,7 @@ async function enfocarModelo(o){
  }
 }
 function mostrarFoto(o,k=0,zona=null,clave=o.modelo){
+ if(!o.fotos.length)return mostrarFoto(origen(o))
  const n=o.fotos[k],f=fotos[n],max=o.fotos.length
  ventanaBase(o,'Fotografía · '+num(k+1)+' / '+num(max),max>1?btn('prevF',icon('volver'),'','Foto anterior')+btn('nextF',icon('ir'),'','Foto siguiente'):'',o.modelo?()=>mostrarModelo(o,k,clave):null)
  $('credito').innerHTML=ext(f.url,f.nombre)+'　·　'+f.by+'　·　'+f.lic
