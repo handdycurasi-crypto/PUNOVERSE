@@ -6,14 +6,19 @@ Recorre cinco salas con 42 fichas, audioguías y maquetas interactivas. Abre **G
 
 ## Historia de la arquitectura
 
-En **Arquitectura**, abre la Catedral de Puno, el Arco Deustua o el Balcón del Conde de Lemos. Ana María empieza a narrar al entrar. Cuando termina cada grabación, el pedestal cambia la época, la foto, el título y el texto. El último pasaje queda visible.
+En **Arquitectura**, abre la Catedral de Puno, el Arco Deustua o el Balcón del Conde de Lemos. La primera vista presenta la maqueta sobre el paisaje del altiplano. Arrastra hacia los lados para girarla. Baja con la rueda, desliza el dedo hacia arriba o pulsa **Desliza para conocer la historia**. También puedes usar la flecha hacia abajo o Av Pág.
 
+Ana María empieza a narrar cuando el pedestal de historia aparece en pantalla. Cuando termina cada grabación, el pedestal cambia la época, la foto, el título y el texto. El último pasaje queda visible.
+
+- Sube o pulsa **Volver a la maqueta** para observar la pieza. La narración se pausa hasta que regreses al pedestal.
 - Toca el texto o el botón circular para pausar y continuar. El anillo indica el avance de la narración. Al finalizar puedes repetir la historia.
 - Para elegir otra fecha, usa las flechas del pedestal o desliza el dedo. Con el foco en el pedestal también puedes usar las flechas del teclado.
 - Toca la foto para ampliarla. Al cerrar el visor, la lectura continúa si estaba en marcha.
 - Las barras de sonido permiten silenciar la voz sin detener el avance. Si el navegador bloquea el audio al abrir un enlace directo, toca **Activar voz** para escuchar desde el inicio del pasaje visible.
 
 Las historias, las imágenes y el audio funcionan sin conexión. Las referencias de MINCETUR y PROMPERÚ se abren en una pestaña nueva y requieren internet.
+
+Al abrir el museo aparece el emblema del sol sobre el Titicaca mientras se preparan las vistas. Los destellos, rombos y chakanas pueden desactivarse en **Menú → Preferencias → Reducir movimiento**.
 
 ## Abrir el museo en Windows
 

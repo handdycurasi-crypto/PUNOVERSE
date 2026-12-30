@@ -1,3 +1,4 @@
+import {bienvenida} from './bienvenida.js'
 import {crearLectura} from './lectura.js'
 import {historias,pistaHistoria} from './historias.js'
 import {detalles,correspondencias} from './encuadres.js'
@@ -35,7 +36,7 @@ let quiet=lee('museo.pausa',match.matches),cc=lee('museo.cc',false),timer,slide=
 const poses=new Map()
 let retorno=null
 let vozEnVisor=false,regresando=false,voz=false,narra=null,speaking=null,vozId=0,lastTip,gesto,clickLibre=true,lista=[]
-let lectura=null,vozHistorias=true
+let lectura=null,vozHistorias=true,enMemoria=false
 const mobile=()=>innerWidth/innerHeight<.94
 function aviso(t){clearTimeout(timer);$('aviso').textContent=t;$('aviso').hidden=false;timer=setTimeout(()=>$('aviso').hidden=true,2700)}
 const aire=atmosfera(escenario,pared,asset)
@@ -60,6 +61,7 @@ function audioUI(){
  const enCurso=lectura?.activa,conVoz=lectura?.audible
  ambiente.voces(!!speaking||!!(enCurso&&conVoz))
  const enHistoria=lectura&&!speaking
+ $('activarHistoria').hidden=!enHistoria||conVoz
  const activa=enHistoria?conVoz:voz
  const titulo=enHistoria?(activa?'Silenciar historia':'Activar voz de Ana María'):(activa?'Desactivar audioguía':'Activar audioguía')
  boton('sonido',icon(activa?'sonido':'mute'),()=>{
@@ -89,7 +91,7 @@ function audioUI(){
  if(ana){
   const texto=speaking?'Detener voz':enHistoria&&!conVoz?'Activar voz':'Ana María'
   ana.innerHTML='<img src="'+asset('ana-maria.webp')+'" alt="">'+texto+icon(speaking?'pause':enHistoria&&conVoz?simbolo:'play')
-  ana.title=enHistoria&&conVoz?accion+' con Ana María':texto
+  ana.title=enHistoria&&!enMemoria?'Conocer la historia con Ana María':enHistoria&&conVoz?accion+' con Ana María':texto
   ana.setAttribute('aria-label',ana.title)
  }
  const control=$('guiaVisor')
@@ -140,7 +142,13 @@ function guiar(o=O||P){
 }
 function toggleGuia(){
  if(speaking){silencio();return}
- if(lectura){tocarHistoria();return}
+ if(lectura){
+  if(!enMemoria){
+   if(!lectura.audible){vozHistorias=true;lectura.voz(true)}
+   irAHistoria(true)
+  }else tocarHistoria()
+  return
+ }
  voz=true;guiar()
 }
 function url(hash=''){try{history.replaceState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''))}catch{}}
@@ -330,8 +338,45 @@ window.addEventListener('resize',()=>{if(S)draw()})
 
 // El pedestal comparte la ficha y su visor. La navegación de sala se mantiene independiente.
 function retirarHistoria(){
- lectura?.cerrar();lectura=null
+ lectura?.cerrar();lectura=null;enMemoria=false
+ body.classList.remove('arquitectura','enMemoria')
+ detalle.classList.remove('conHistoria')
+ detalle.scrollTo({top:0,behavior:'instant'})
 }
+// Una página para inspeccionar la maqueta y otra para la narración.
+function irAHistoria(abajo,teclado=false){
+ if(!lectura)return
+ const destino=abajo?$('memoria').offsetTop:0
+ detalle.scrollTo({top:destino,behavior:quiet?'instant':'smooth'})
+ if(teclado)$(abajo?'subirHistoria':'bajarHistoria').focus({preventScroll:true})
+}
+$('bajarHistoria').onclick=e=>irAHistoria(true,e.detail===0)
+$('subirHistoria').onclick=e=>irAHistoria(false,e.detail===0)
+$('activarHistoria').onclick=()=>tocarHistoria()
+// Con dos páginas de altura completa, un paso corto de la rueda no debe
+// rebotar hacia la misma página. En fichas altas se permite la lectura libre.
+let gestoRueda=0,ultimaRueda=0
+detalle.addEventListener('wheel',e=>{
+ if(!lectura||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return
+ const destino=$('memoria').offsetTop
+ if(detalle.scrollTop>destino+2||enMemoria&&e.deltaY>0&&$('memoria').offsetHeight>detalle.clientHeight+2)return
+ e.preventDefault()
+ const ahora=performance.now()
+ if(ahora-ultimaRueda>160||Math.sign(gestoRueda)!==Math.sign(e.deltaY))gestoRueda=0
+ ultimaRueda=ahora
+ const antes=gestoRueda
+ gestoRueda+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?detalle.clientHeight:1)
+ if(Math.abs(antes)<18&&Math.abs(gestoRueda)>=18)irAHistoria(gestoRueda>0)
+},{passive:false})
+detalle.addEventListener('scroll',()=>{
+ if(!lectura)return
+ const abajo=detalle.scrollTop>=$('memoria').offsetTop*.5
+ if(abajo===enMemoria)return
+ enMemoria=abajo
+ body.classList.toggle('enMemoria',abajo)
+ if(abajo&&speaking)silencio()
+ ocultarHistoria()
+},{passive:true})
 function tocarHistoria(){
  if(!lectura)return
  if(speaking)silencio()
@@ -340,7 +385,7 @@ function tocarHistoria(){
 }
 // El texto y su audio se detienen juntos cuando el visitante mira otra vista.
 function ocultarHistoria(){
- lectura?.ocultar(document.hidden||visor.open||cajon.open||en360())
+ lectura?.ocultar(!enMemoria||document.hidden||visor.open||cajon.open||en360())
 }
 document.addEventListener('visibilitychange',ocultarHistoria)
 const observarDialogos=new MutationObserver(ocultarHistoria)
@@ -350,6 +395,8 @@ function colocarHistoria(o,reproducir){
  detalle.classList.toggle('conHistoria',!!lista)
  el.hidden=!lista
  if(!lista)return
+ body.classList.add('arquitectura')
+ $('nombreHistoria').textContent=o.titulo
  let indice=-1,origenGesto=null
  const foto=$('imagenHistoria'),imagen=$('documentoHistoria')
  const fuente=$('fuenteHistoria'),leer=$('leerHistoria'),grabado=el.querySelector('.grabado')
@@ -466,7 +513,7 @@ function abrir(o,b,reproducir=true){
  $('compartir').onclick=compartir
  boton('info','Información y piezas '+icon('info'),ficha)
  boton('anterior',icon('volver'),()=>cambiar(-1),'Pieza anterior');boton('siguiente',icon('ir'),()=>cambiar(1),'Pieza siguiente')
- header();$('back').focus({preventScroll:true})
+ header();if(b||focusPrev!==body)$('back').focus({preventScroll:true})
  if(!lectura&&voz&&reproducir)guiar()
 }
 function cambiar(d){
@@ -716,9 +763,19 @@ addEventListener('keydown',e=>{
  let d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
  if(visor.open){if(d&&avanzaFoto)avanzaFoto(d);if(e.key.toLowerCase()==='v'&&!$('alternarVista').hidden&&!e.repeat)$('alternarVista').click();return}
  if(e.key.toLowerCase()==='p'&&ver360(P)){visitaPanoramica(P);return}
- if(e.key==='Escape'){if(O)cerrar();else if(S)home();return}
+ if(lectura&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){
+  const abajo=['ArrowDown','PageDown','End'].includes(e.key)
+  if(abajo!==enMemoria){
+   e.preventDefault();irAHistoria(abajo,true);return
+  }
+ }
+ if(lectura&&enMemoria&&d){
+  e.preventDefault();$(d>0?'historiaSiguiente':'historiaAnterior').click();return
+ }
+ if(e.key==='Escape'){if(lectura&&enMemoria)irAHistoria(false,true);else if(O)cerrar();else if(S)home();return}
  if(e.key.toLowerCase()==='m'){menu();return}
  if(d){e.preventDefault();if(O)cambiar(d);else if(S)paso(d);else carrusel(slide+d)}
 })
+bienvenida(()=>quiet)
 ruta()
 

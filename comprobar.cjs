@@ -50,6 +50,13 @@ async function comprobar(){
  // En la descarga de GitHub el índice carga partes locales. La compilación autónoma las incrusta.
  const partes=Array.from(indice.matchAll(/<script src="(offline\/[a-z0-9-]+\.js)"><\/script>/g),m=>read(m[1]))
  const local=[indice,...partes].join('\n')
+ for(const html of [indice,pagina]){
+  for(const id of ['carga','destellos','exhibicion','bajarHistoria','memoria','subirHistoria','activarHistoria']){
+   assert(html.includes('id="'+id+'"'),id)
+  }
+  assert(html.indexOf('id="exhibicion"')<html.indexOf('id="memoria"'))
+  assert(html.includes('aria-controls="memoria"')&&html.includes('aria-controls="exhibicion"'))
+ }
  const narraciones=new Set()
  for(const p of edificios){
   const lista=historias[p.slug]

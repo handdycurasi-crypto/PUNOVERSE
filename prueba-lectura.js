@@ -19,7 +19,9 @@ export async function comprobarLectura(){
    assert.equal(visible,i);assert.equal(audio.src,fuente(i))
    assert.equal(lectura.activa,suena);assert.equal(sonando,suena)
   }
-  lectura.iniciar(true)
+  // La maqueta está a la vista. La primera pista espera al pedestal.
+  lectura.ocultar(true);lectura.iniciar(true);verificar(0,false)
+  lectura.ocultar(false)
   for(let i=0;i<pasajes.length;i++){verificar(i,true);audio.acabar()}
   verificar(2,false);assert(lectura.finalizada)
   lectura.alternar();verificar(0,true)

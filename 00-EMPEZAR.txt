@@ -10,8 +10,12 @@ Abre GUIA.html para ir directamente
 al Arco, al Balcón o a las islas de los Uros y ver las comparaciones.
 Para recorrer las cinco salas desde el inicio, abre index.html.
 
-En Arquitectura abre la Catedral, el Arco o el Balcón. Ana María lee
-las tres historias automáticamente. La fecha, la foto y el texto
+En Arquitectura abre la Catedral, el Arco o el Balcón. Arrastra hacia
+los lados para girar la maqueta. Baja con la rueda o toca «Desliza
+para conocer la historia». En el celular desliza el dedo hacia arriba.
+
+Ana María empieza a leer al llegar a la historia. Puedes subir para
+pausar y volver a la maqueta. La fecha, la foto y el texto
 cambian al terminar cada audio. Toca el botón circular para pausar,
 continuar o repetir. Las flechas permiten elegir otro pasaje.
 Si el navegador bloquea el audio, pulsa «Activar voz». Las imágenes y

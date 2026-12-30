@@ -36,7 +36,7 @@ h1,h2,h3,p{margin:0}h1,h2{font:550 clamp(40px,5.2vw,96px)/.99 var(--display);let
 @keyframes respira{to{transform:scale(1.064)}}
 #alterno{transition:opacity var(--ms);animation:respira 22s infinite alternate;filter:brightness(.76)}
 #fondo:after{content:'';background:linear-gradient(#140d0aba,transparent 24%,transparent 49%,#1b0d058c 73%,#100b09ed),radial-gradient(ellipse 70% 70%,transparent 45%,#190b074a)}
-#polvo i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff2cd;animation:flotar 14s linear infinite;box-shadow:0 0 5px 1px #e7b163}
+#polvo i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff2cd;animation:flotar 14s linear infinite;box-shadow:0 0 5px 1px #e7b163}
 @keyframes flotar{0%,100%{opacity:0}38%{opacity:.7}99%{translate:42px -110px}}
 #portadaTexto{position:absolute;bottom:12.5%;text-align:center;width:100%}
 #titular{font-size:min(9.4vw,12.7vh);font-weight:550;margin:.11em 0 .32em;letter-spacing:-.065em;text-shadow:0 5px 36px #170b063d}
@@ -442,17 +442,10 @@ progress{width:100%;height:6px;accent-color:#955132}
 @media(max-width:460px){#centro #modelo{white-space:nowrap;padding-inline:14px}}
 .esperaPieza{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:12px 19px;border-radius:30px;background:#2c1b11de;color:var(--cream);font-size:14px;white-space:nowrap;z-index:5;pointer-events:none}
 
-/* Sala de Arquitectura · ficha de piedra con fotografía empotrada. */
-#detalle.conHistoria{background:linear-gradient(180deg,#231008cb,transparent 20%,#46241130 54%,#24110bc9 86%,#1b100bf7)}
-#detalle.conHistoria #foco{left:8.1%;width:44%;top:12%;height:61%}
-.conHistoria #foco:has(.verModelo)::after{bottom:-1.5vh}
-#historia{
- --bisel:clamp(10px,1vw,22px);
- position:absolute;right:10%;top:44%;transform:translateY(-50%);
- width:min(35.5vw,58vh,635px);height:min(65vh,830px);min-width:min(37vw,340px);
- color:#311c13;filter:drop-shadow(0 19px 17px #20100575);
- touch-action:pan-y;isolation:isolate
-}
+/* Una sola ficha desplazable, con dos alturas para los tres edificios. */
+#exhibicion{display:contents}
+#memoria,#bajarHistoria,#paisajeAndino{display:none}
+#historia{--bisel:clamp(10px,1vw,22px);position:relative;color:#311c13;filter:drop-shadow(0 18px 14px #4e281143);touch-action:pan-y;isolation:isolate}
 #historia::before,#historia::after{position:absolute;content:'';background:linear-gradient(120deg,#fec78ccf,#a4603eda 38%,#7e432cd9),var(--estuco) center/cover;z-index:-1}
 #historia::before{inset:2px -9px -8px 3px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
 #historia::after{top:99%;left:-2.8%;right:-3.2%;height:clamp(16px,2.65vh,32px);clip-path:polygon(4% 0,96% 0,100% 40%,100% 100%,0 100%,0 40%);background:linear-gradient(#542d18a8,#c28152dd 33%,#fed798ed 38%,#b37d51eb 42%,#713b27cc),var(--estuco) center 70%/cover;box-shadow:inset 0 -2px #5625147d}
@@ -499,85 +492,218 @@ progress{width:100%;height:6px;accent-color:#955132}
 .pasajes button:hover{color:var(--cream);background:#613a25}
 #numeroHistoria{font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #historia :focus-visible{outline:3px solid #42250e;outline-offset:1px}
-#detalle.conHistoria #anterior,#detalle.conHistoria #siguiente{top:42%}
-#detalle.conHistoria #datos h2{font-size:clamp(22px,min(2.6vw,4.25vh),52px);margin:6px 0 12px}
-@media (min-width:771px) and (max-width:1050px){
- #historia{width:40vw;right:10%}
- #detalle.conHistoria #foco{width:39%;left:9.5%}
- #historia .grabado,#historia .pasajes{margin-inline:6px}
+
+/* Portada de carga y motivos de luz. */
+.simbolos{position:absolute;pointer-events:none}
+#carga{
+ position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;color:#f5cc87;
+ background:radial-gradient(ellipse 66% 72% at 50% 56%,#813e21 0%,#472314 53%,#26150f 100%);
+ transition:opacity .46s,visibility .46s;isolation:isolate
 }
-@media(max-width:770px),(max-aspect-ratio:94/100){
- #detalle.conHistoria{overflow-y:auto;overflow-x:hidden;padding-top:max(67px,8dvh);overscroll-behavior:contain}
- #detalle.conHistoria #foco{width:72%;left:14%;position:relative;top:0;height:clamp(143px,25dvh,360px)}
- #detalle.conHistoria #anterior,#detalle.conHistoria #siguiente{top:calc(max(67px,8dvh) + 11dvh)}
- #historia{position:relative;top:auto;right:auto;transform:none;width:min(87%,500px);margin:7px auto 0;height:auto;min-width:0;--bisel:9px}
- #historia .piedra{grid-template-rows:clamp(107px,15.2dvh,220px) auto auto}
- #historia::after{height:14px}
- #historia::before{right:-5px;bottom:-4px}
- #historia .grabado{padding-block:10px}
- #historia .epigrafe{font-size:10px;gap:7px}
- #tituloHistoria{font-size:clamp(20px,5vw,27px);margin:5px 0}
- #textoHistoria{font-size:clamp(14px,3.5vw,18px);line-height:1.32}
- .pasajes{min-height:46px;gap:9px}
+#carga:before,#paisajeAndino:before,#memoria:before{content:'';position:absolute;inset:0;background:var(--estuco) center/cover;mix-blend-mode:multiply;pointer-events:none;opacity:.15}
+#carga.listo{visibility:hidden;opacity:0;pointer-events:none}
+#carga.listo *{animation-play-state:paused}
+#carga .horizonte{position:absolute;bottom:-4%;width:100%;height:54%;opacity:.36}
+.insignia{display:flex;align-items:center;flex-direction:column;margin-top:-5vh}
+.insignia svg{width:clamp(118px,min(24vw,24dvh),270px);filter:drop-shadow(0 0 19px #ffb34570)}
+.orla{transform-origin:0 0;animation:orla 16s linear infinite}
+@keyframes orla{to{transform:rotate(360deg)}}
+.insignia strong{font:600 clamp(22px,min(5vw,5dvh),62px)/1.2 var(--display);letter-spacing:.25em;padding-left:.25em;color:#fff2db;margin:3vh 0 11px}
+.insignia small,#estadoCarga{font-size:clamp(10px,1vw,16px);letter-spacing:.23em;text-transform:uppercase}
+#estadoCarga{position:absolute;bottom:10%;font-size:clamp(10px,.79vw,14px);color:#fff4df;letter-spacing:.18em;text-align:center}
+#estadoCarga:before{content:'';display:block;width:156px;height:1px;margin:0 auto 19px;background:linear-gradient(90deg,#e2a76440 25%,#ffebc8,#e2a76440 75%) 100% 0/300% 100%;animation:pulso 2.1s ease-in-out infinite alternate}
+@keyframes pulso{to{background-position:0% 0}}
+#destellos{pointer-events:none;position:fixed;inset:0;z-index:9;overflow:hidden;contain:strict}
+#destellos i{
+ position:absolute;left:var(--x);top:var(--y);width:var(--tam);height:var(--tam);color:#ffdb94;
+ animation:ascenso var(--dur) ease-in-out var(--ret) infinite both;opacity:0
+}
+#destellos i::after{content:'';position:absolute;inset:0;background:linear-gradient(126deg,#fffad6,currentColor 55%,#ba6627);
+ clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+#destellos .rombo::after{clip-path:polygon(evenodd,50% 0,88% 50%,50% 100%,12% 50%,50% 0,50% 24%,31% 50%,50% 76%,69% 50%,50% 24%)}
+#destellos .cruz::after{clip-path:polygon(evenodd,34% 0,66% 0,66% 17%,83% 17%,83% 34%,100% 34%,100% 66%,83% 66%,83% 83%,66% 83%,66% 100%,34% 100%,34% 83%,17% 83%,17% 66%,0 66%,0 34%,17% 34%,17% 17%,34% 17%,34% 0,34% 36%,36% 36%,36% 64%,64% 64%,64% 36%,34% 36%)}
+#destellos i:nth-child(5n){filter:blur(1.3px)}
+@keyframes ascenso{
+ 0%{opacity:0;transform:translate3d(-1vw,12vh,0) rotate(-28deg)}
+ 26%,65%{opacity:var(--brillo)}
+ 52%{transform:translate3d(1.4vw,0,0) rotate(15deg)}
+ 100%{opacity:0;transform:translate3d(-.45vw,-17vh,0) rotate(69deg)}
+}
+.quiet #destellos,body:has(dialog[open]) #destellos{display:none}
+body.arquitectura #destellos i{color:#c08031}
+body.arquitectura #destellos{mask-image:linear-gradient(90deg,black 4%,#0008 23%,transparent 37%,transparent 63%,#0008 77%,black 96%)}
+body.enMemoria #destellos{opacity:.26}
+@media(prefers-reduced-motion:reduce){#carga,#carga *{animation:none;transition:none}}
+
+/* Vista de la maqueta, con horizonte del Titicaca. */
+body.arquitectura #cabecera,#detalle.conHistoria{color:#462718;text-shadow:none}
+body.arquitectura #marca{text-shadow:none}
+body.arquitectura #cabecera:before{content:'';position:absolute;z-index:-1;inset:-8vh calc(-1 * var(--pad)) -28px;background:linear-gradient(#faf1df 24%,#faf0ddad 69%,transparent)}
+body.arquitectura :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente){border:1px solid #542b1973;background:#fffbf02b;color:#492818;backdrop-filter:none}
+body.arquitectura :is(#cabecera,#exhibicion) :is(.glass,.circulo,#anterior,#siguiente):hover,body.arquitectura #sonido:is(.on,:hover),body.arquitectura #exhibicion #ana{background:#492819;color:#fff2da;border-color:#492819}
+body.arquitectura #exhibicion #ana:hover{background:#723f25}
+body.arquitectura :is(#cabecera,#exhibicion) button:focus-visible{outline-color:#995328}
+#detalle.conHistoria{
+ background:#f7ecd8;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#8b633a6b transparent;overflow-anchor:none
+}
+.conHistoria #exhibicion,.conHistoria #memoria{position:relative;isolation:isolate;scroll-snap-align:start;scroll-snap-stop:always;width:100%}
+.conHistoria #exhibicion{display:block;height:100%;min-height:360px}
+.conHistoria #paisajeAndino{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 54% 66% at 50% 42%,#fffce9,#f5e6c7 69%,transparent),linear-gradient(#f7ecd7,#e5cba2 56%,#f7ecd8 91%)}
+#paisajeAndino:before{opacity:.09}
+#paisajeAndino svg{position:absolute;left:0;width:100%;height:61%;top:22%;color:#a87548;opacity:.76;mask-image:linear-gradient(black 59%,transparent 96%)}
+.aureola{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:min(63dvh,75vw);aspect-ratio:1;border-radius:50%;
+ background:linear-gradient(#ffe4a5ab,#f7ce7842 76%,transparent);box-shadow:0 0 75px #fff7cb;mask-image:linear-gradient(black 47%,transparent 92%)}
+.aureola:before,.aureola:after{content:'';position:absolute;inset:3%;border-radius:50%;border:1px solid #b16e342b}
+.aureola:after{inset:4%;border-width:3px;border-style:dotted}
+.conHistoria #foco{width:72%;left:14%;height:62%;top:11%;z-index:1}
+.conHistoria #foco:before{content:'';position:absolute;inset:84% 5% -2%;background:radial-gradient(ellipse closest-side,#562d144d,transparent);pointer-events:none}
+.conHistoria #foco:has(.verModelo)::after{bottom:-1vh;display:block;font-size:13px;color:#67432d;text-shadow:0 1px #fff8}
+.conHistoria .verModelo,.conHistoria .verModelo canvas{touch-action:pan-y!important}
+.conHistoria #anterior,.conHistoria #siguiente{top:43%;transform:translateY(-50%)}
+.conHistoria #pieFicha{position:absolute;bottom:max(6.5%,42px);display:grid;align-items:end;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:12px}
+.conHistoria #datos{max-width:100%;grid-row:1/3;align-self:end}
+.conHistoria #datos .small{color:#86532e;letter-spacing:.16em}
+.conHistoria #datos h2{font-size:clamp(23px,min(3vw,4.6dvh),58px);margin:7px 0 17px;max-width:36vw}
+.conHistoria #centro{position:static;transform:none;justify-self:end;grid-column:2;grid-row:2}
+.conHistoria #centro .glass{min-height:42px}
+.conHistoria #info{height:36px;border-bottom:1px solid #66351869;justify-self:end;grid-column:2;grid-row:1}
+.pasoVertical{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#552e18;line-height:1.24;padding:8px;white-space:nowrap}
+.pasoVertical svg{width:22px;height:29px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+.pasoVertical:hover{color:#984b1c}
+.conHistoria #bajarHistoria{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:max(2%,env(safe-area-inset-bottom));z-index:2}
+#bajarHistoria svg path:first-of-type{animation:bajar 1.8s ease-in-out infinite}
+@keyframes bajar{0%,100%{translate:0 -2px;opacity:.36}50%{translate:0 4px;opacity:1}}
+
+/* La segunda vista conserva la piedra, la imagen y su pie de foto. */
+.conHistoria #memoria{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:clamp(78px,11dvh,148px) 0 max(60px,9dvh);background:linear-gradient(#f7ecd8,#eed7b1 56%,#d7b184)}
+#memoria:before{opacity:.13;mask-image:linear-gradient(transparent,black)}
+#subirHistoria{z-index:1;gap:1px}
+#subirHistoria svg{height:16px}
+#nombreHistoria{margin:clamp(10px,3dvh,35px) 0 clamp(24px,5dvh,70px);font-size:clamp(26px,min(3.8vw,6dvh),68px);text-align:center;max-width:90%}
+#historia{width:min(81vw,1340px)}
+#historia .piedra{grid-template-columns:52% minmax(0,1fr);grid-template-rows:1fr auto;padding:var(--bisel);min-height:clamp(338px,52dvh,690px)}
+#imagenHistoria{grid-row:1/3}
+.grabado,.pasajes{margin-inline:clamp(18px,3.1vw,60px)}
+.grabado{align-self:center;padding-block:clamp(20px,3.2dvh,50px)}
+#tituloHistoria{font-size:clamp(27px,2.7vw,48px);margin-block:.42em}
+#textoHistoria{font-size:clamp(16px,1.28vw,24px);line-height:1.5}
+.pasajes{min-height:clamp(57px,8.1dvh,92px)}
+#leerHistoria{width:36px;height:36px}
+@media(max-width:1100px){
+ #historia{width:87vw}
+ #historia .piedra{grid-template-columns:47% minmax(0,1fr)}
+ .grabado,.pasajes{margin-inline:2.5vw}
+ .conHistoria #pieFicha .glass,.conHistoria #pieFicha .circulo{min-height:39px;height:39px;font-size:13px}
+ .conHistoria #pieFicha .circulo{width:39px}
+ .conHistoria #centro .glass{padding-inline:11px}
+ .conHistoria #datos h2{max-width:37vw}
+ .conHistoria #centro{gap:6px}
+}
+@media(max-width:780px),(max-aspect-ratio:94/100){
+ .conHistoria #foco{top:13%;height:45%;left:10%;width:80%}
+ .conHistoria #foco:has(.verModelo)::after{bottom:-2.2dvh;font-size:12px}
+ .conHistoria #anterior,.conHistoria #siguiente{top:36%;z-index:2;width:36px;min-height:36px;height:36px}
+ .conHistoria #anterior{left:9px}.conHistoria #siguiente{right:9px}
+ .aureola{width:min(82vw,47dvh);top:36%}
+ #paisajeAndino svg{width:130%;left:-15%;top:19%;height:47%}
+ .conHistoria #pieFicha{bottom:max(14dvh,90px);display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap;left:6px;right:6px}
+ .conHistoria #datos{display:contents}
+ .conHistoria #datos .small,.conHistoria #datos h2{width:100%;max-width:none;text-align:center}
+ .conHistoria #datos .small{font-size:10px}
+ .conHistoria #datos h2{font-size:clamp(20px,6.3vw,34px);margin:1px 0 10px}
+ .conHistoria #pieFicha .acciones,.conHistoria #pieFicha #centro{gap:6px}
+ .conHistoria #pieFicha :is(.glass,.circulo,#info),.conHistoria #pieFicha #ana{width:39px;height:39px;padding:0;min-height:39px;gap:0;font-size:0}
+ .conHistoria #pieFicha #ana{overflow:hidden}
+ .conHistoria #pieFicha #ana svg{display:none}
+ .conHistoria #pieFicha #ana img{width:35px;height:35px}
+ .conHistoria #pieFicha #centro svg,.conHistoria #pieFicha #info svg{display:block;width:19px;height:19px}
+ .conHistoria #pieFicha #info{border:1px solid #542b1973;border-radius:50%}
+ .conHistoria #bajarHistoria{bottom:max(2.4dvh,env(safe-area-inset-bottom));font-size:12px}
+ .conHistoria #memoria{padding:72px 0 50px}
+ #nombreHistoria{font-size:clamp(22px,5.8vw,33px);margin:10px 0 22px}
+ #historia{width:min(87vw,525px);--bisel:9px}
+ #historia .piedra{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(145px,26dvh,265px) auto auto;min-height:0;padding-bottom:0}
+ #imagenHistoria{grid-row:1}
+ .grabado,.pasajes{margin-inline:8px}
+ .grabado{padding-block:12px;align-self:stretch}
+ #tituloHistoria{font-size:clamp(22px,5.2vw,32px);margin:8px 0}
+ #textoHistoria{font-size:clamp(15px,3.64vw,20px);line-height:1.38;min-height:6.9em}
+ #pieHistoria{font-size:12px;bottom:9px;left:10px}
+ .pasajes{min-height:50px;gap:8px}
  .pasajes button{width:36px;height:36px}
- #imagenHistoria i{top:7px;right:7px;height:30px;width:30px}
- #pieHistoria{font-size:12px;bottom:6px;left:9px}
- #detalle.conHistoria #pieFicha{position:relative;inset:auto;display:grid;grid-template-columns:1fr auto;width:min(88%,505px);margin:28px auto max(16px,env(safe-area-inset-bottom));gap:9px;align-items:center}
- #detalle.conHistoria #datos{display:contents}
- #detalle.conHistoria #datos .small{display:none}
- #detalle.conHistoria #datos h2{grid-column:1/-1;margin:0;font-size:clamp(21px,5.5vw,30px)}
- #detalle.conHistoria #centro{position:static;transform:none;grid-column:1/-1;grid-row:2}
- #detalle.conHistoria #info{justify-self:end;font-size:13px}
- #detalle.conHistoria #pieFicha .acciones{grid-row:3}
- #detalle.conHistoria #ana{font-size:12px;padding-right:10px;gap:5px}
- #detalle.conHistoria #ana svg{display:none}
- #detalle.conHistoria #ana img{height:30px;width:30px}
- #detalle.conHistoria #pieFicha .glass,#detalle.conHistoria #pieFicha .circulo{height:37px;min-height:37px}
- #detalle.conHistoria #pieFicha .circulo{width:37px}
- body:has(.conHistoria:not([hidden])) #cabecera::before{content:'';position:absolute;z-index:-1;inset:-80px calc(-1 * var(--pad)) -10px;background:linear-gradient(#25150e 40%,#25150ebd 86%,transparent)}
 }
-@media (max-width:370px) and (orientation:portrait){
- #detalle.conHistoria #pieFicha{grid-template-columns:1fr}
- #detalle.conHistoria #info{justify-self:start}
+@media(max-width:370px){
+ .conHistoria #pieFicha,.conHistoria #pieFicha .acciones,.conHistoria #pieFicha #centro{gap:4px}
+ .conHistoria #pieFicha :is(.glass,.circulo,#info),.conHistoria #pieFicha #ana{width:35px;height:35px;min-height:35px}
+ .conHistoria #pieFicha #ana img{width:31px;height:31px}
+ #textoHistoria{font-size:14px}
 }
-@media (max-height:610px) and (orientation:landscape){
- #detalle.conHistoria{overflow-y:auto;overflow-x:hidden;display:grid;grid-template-columns:43% 53%;gap:4%;align-items:center;padding:65px 10% 15px}
- #detalle.conHistoria #foco{width:100%;height:62dvh;position:relative;inset:auto}
- #historia{position:relative;inset:auto;width:auto;min-width:0;transform:none;height:auto;margin:0;--bisel:8px}
- #historia .piedra{grid-template-rows:103px auto auto}
- #historia .pasajes{min-height:44px}
- .grabado{padding-block:9px}
+@media(max-height:650px) and (orientation:portrait){
+ .conHistoria #foco{top:12%;height:39%}
+ .conHistoria #pieFicha{bottom:78px}
+ .conHistoria #bajarHistoria{bottom:2px}
+ #historia .piedra{grid-template-rows:130px auto auto}
+ #nombreHistoria{margin:4px 0 12px}
+ .grabado{padding-block:6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .conHistoria #foco{top:12%;height:60%;left:25%;width:50%}
+ .conHistoria #foco:has(.verModelo)::after,.conHistoria #datos .small{display:none}
+ .conHistoria #pieFicha{display:grid;bottom:12px;gap:4px;left:12px;right:12px}
+ .conHistoria #datos{display:block}
+ .conHistoria #datos h2{font-size:17px;margin:0 0 8px;width:auto;text-align:left;max-width:31vw}
+ .conHistoria #anterior,.conHistoria #siguiente{top:40%}
+ .conHistoria #bajarHistoria{font-size:11px;bottom:2px}
+ .conHistoria #memoria{padding:58px 0 29px}
+ #nombreHistoria{display:none}
+ #historia{width:88%;--bisel:7px}
+ #historia .piedra{grid-template-columns:43% minmax(0,1fr);grid-template-rows:1fr auto;min-height:0}
+ #imagenHistoria{grid-row:1/3}
+ .grabado,.pasajes{margin-inline:15px}
+ .grabado{padding-block:5px}
+ #tituloHistoria{font-size:20px;margin:3px 0 6px}
+ #textoHistoria{font-size:14px;line-height:1.32;min-height:0}
+ .pasajes{min-height:40px}
+ .pasajes button,#leerHistoria{width:31px;height:31px}
+ #subirHistoria{padding:3px 5px 9px;flex-direction:row;font-size:12px}
+}
+#activarHistoria{margin-top:35px;padding:7px 0;border-bottom:1px solid currentColor;font-size:14px}
+@media(max-width:760px){#destellos i{width:calc(var(--tam) * 1.45);height:calc(var(--tam) * 1.45)}#destellos i:nth-child(3n){display:none}}
+body.arquitectura #sala{visibility:hidden;filter:none}
+body.arquitectura #destellos{clip-path:inset(12% 0 24%)}
+body.arquitectura #herramientas #agua:hover{color:#713c1c}
+#destellos .cruz,#destellos .rombo{width:clamp(14px,calc(var(--tam) * 1.32),34px);height:clamp(14px,calc(var(--tam) * 1.32),34px)}
+#destellos .cruz{--brillo:.76!important}
+@media(max-width:460px) and (orientation:portrait){
+ .conHistoria #foco{left:46px;width:calc(100% - 92px)}
+}
+@media(max-height:720px) and (orientation:landscape){
+ .conHistoria #foco{top:max(72px,11%);height:min(62%,calc(74% - 72px))}
+ .conHistoria #memoria{padding-block:76px 44px}
+ #nombreHistoria{margin:8px 0 16px;font-size:clamp(25px,4.6dvh,33px)}
+ #historia .piedra{min-height:0}
+ .grabado{padding-block:15px}
+ #tituloHistoria{font-size:clamp(22px,2.2vw,31px)}
+ #textoHistoria{font-size:16px;line-height:1.36}
+ .pasajes{min-height:50px}
+}
+@media(min-width:681px) and (orientation:landscape) and (min-height:541px) and (max-height:720px){
+ #historia{width:88vw}
+ #historia .piedra{grid-template-columns:46% minmax(0,1fr);grid-template-rows:1fr auto;min-height:48dvh}
+ #imagenHistoria{grid-row:1/3}
+ .grabado,.pasajes{margin-inline:2vw}
+}
+@media(max-width:780px) and (orientation:landscape) and (min-height:541px) and (max-height:720px){
+ .conHistoria #foco{height:39%}
+ .conHistoria #pieFicha{bottom:70px}
+ .conHistoria #bajarHistoria{bottom:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .conHistoria #foco{top:54px;height:calc(72% - 54px)}
+ .conHistoria #memoria{padding-block:55px 26px}
+ .grabado{padding-block:4px}
  #tituloHistoria{font-size:19px}
- #textoHistoria{font-size:14px;line-height:1.28}
- #detalle.conHistoria #pieFicha{display:flex;position:relative;inset:auto;grid-column:1/-1;margin:25px 0 0;gap:10px;width:100%;flex-wrap:wrap}
- #detalle.conHistoria #datos{display:block;max-width:100%}
- #detalle.conHistoria #datos h2{font-size:18px;margin-bottom:5px}
- #detalle.conHistoria #centro{position:static;transform:none}
- #detalle.conHistoria #anterior,#detalle.conHistoria #siguiente{top:40vh}
- #detalle.conHistoria #anterior{left:8px}#detalle.conHistoria #siguiente{right:8px}
- #detalle.conHistoria #foco::after{display:none}
-}
-@media(max-width:770px),(max-aspect-ratio:94/100){
- #detalle.conHistoria #ana{white-space:nowrap;padding-right:8px}
- #detalle.conHistoria #pieFicha .acciones{gap:5px}
- #detalle.conHistoria #info{font-size:12px;gap:4px}
- #detalle.conHistoria #foco{height:clamp(150px,27.2dvh,380px)}
- #historia .piedra{grid-template-rows:clamp(105px,17dvh,230px) auto auto}
- #historia .grabado{padding-block:12px}
- #textoHistoria{font-size:clamp(14.5px,3.7vw,18px);line-height:1.36;min-height:6.8em}
-}
-@media(max-height:610px) and (orientation:landscape){
- #historia .piedra{grid-template-rows:100px auto auto}
- #detalle.conHistoria #foco{height:62dvh}
-}
-@media(min-width:771px) and (min-height:611px) and (min-aspect-ratio:94/100){
- #detalle.conHistoria #anterior{left:min(3.1vw,calc(8vw - 46px))}
- .conHistoria #textoHistoria{font-size:clamp(15px,min(1.2vw,2.15vh),21px)}
- .conHistoria #tituloHistoria{font-size:clamp(22px,min(1.96vw,3.45vh),35px)}
- #historia .piedra{grid-template-rows:minmax(85px,1fr) auto auto}
-}
-@media(max-width:550px) and (orientation:portrait){
- #detalle.conHistoria #foco{left:52px;width:calc(100% - 104px)}
- #detalle.conHistoria #anterior{left:8px}
- #detalle.conHistoria #siguiente{right:8px}
+ #textoHistoria{font-size:14px}
+ .pasajes{min-height:39px}
 }
