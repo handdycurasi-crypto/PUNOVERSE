@@ -5,7 +5,8 @@ CURASI ZEVALLOS HANDDY RONALD
 
 ACCESO RÁPIDO
 
-Extrae el ZIP completo antes de empezar. Abre GUIA.html para ir directamente
+Extrae el ZIP completo y conserva la carpeta offline junto a index.html.
+Abre GUIA.html para ir directamente
 al Arco, al Balcón o a las islas de los Uros y ver las comparaciones.
 Para recorrer las cinco salas desde el inicio, abre index.html.
 

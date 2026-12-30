@@ -1,3 +1,4 @@
+import {historias} from './historias.js'
 import {detalles,correspondencias} from './encuadres.js'
 import relatos from './relatos.json'
 import {salas,paradas,piezas,origen,guias,puntos as acercamientos} from './contenido.js'
@@ -290,6 +291,66 @@ window.addEventListener('pointerup',soltar);window.addEventListener('pointercanc
 window.addEventListener('resize',()=>{if(S)draw()})
 
 
+// El pedestal comparte la ficha y su visor. La navegación de sala se mantiene independiente.
+function colocarHistoria(o){
+ const el=$('historia'),lista=o.principal&&historias[o.slug]
+ detalle.classList.toggle('conHistoria',!!lista)
+ el.hidden=!lista
+ if(!lista)return
+ let indice=0,origenGesto=null
+ const foto=$('imagenHistoria'),imagen=$('documentoHistoria')
+ const fuente=$('fuenteHistoria')
+ fuente.href=o.url;fuente.textContent=o.fuente+' ↗'
+ fuente.setAttribute('aria-label','Fuente histórica de '+o.titulo+' en '+o.fuente+' (nueva pestaña)')
+ foto.querySelector('i').innerHTML=icon('full')
+ const cambiarPasaje=paso=>{
+  indice=(indice+paso+lista.length)%lista.length
+  const h=lista[indice]
+  $('epoca').textContent=h.epoca
+  $('tituloHistoria').textContent=h.titulo
+  $('textoHistoria').textContent=h.texto
+  $('pieHistoria').textContent=h.pie
+  $('numeroHistoria').textContent=num(indice+1)+' / '+num(lista.length)
+  imagen.src=img(h.foto);imagen.alt=h.pie
+  imagen.style.objectPosition=h.posicion;imagen.style.transformOrigin=h.posicion
+  imagen.style.transform='scale('+(h.aumento||1)+')'
+  foto.setAttribute('aria-label','Ampliar foto · '+h.pie)
+  foto.title=h.pie+' · '+fotos[h.foto].by+' · '+fotos[h.foto].lic
+  el.querySelector('.grabado').scrollTop=0
+  if(paso&&!quiet)for(const pieza of [imagen,el.querySelector('.grabado')]){
+   pieza.getAnimations().forEach(a=>a.cancel())
+   pieza.animate([{opacity:.4},{opacity:1}],{duration:250,easing:'ease-out'})
+  }
+ }
+ boton('historiaAnterior',icon('volver'),()=>cambiarPasaje(-1))
+ boton('historiaSiguiente',icon('ir'),()=>cambiarPasaje(1))
+ foto.onclick=()=>{
+  const h=lista[indice]
+  mostrarFoto(o,o.fotos.indexOf(h.foto),h.zona)
+ }
+ // En el pedestal las flechas recorren su historia. Fuera de él cambian de pieza.
+ el.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return
+  e.stopPropagation();e.preventDefault();cambiarPasaje(e.key==='ArrowRight'?1:-1)
+ }
+ el.ontouchstart=e=>{origenGesto=e.touches.length===1?e.touches[0]:null}
+ el.ontouchend=e=>{
+  if(!origenGesto)return
+  const fin=e.changedTouches[0],dx=fin.clientX-origenGesto.clientX,dy=fin.clientY-origenGesto.clientY
+  origenGesto=null
+  // Un toque inmediatamente después de un deslizamiento puede perder el clic
+  // sintético en el móvil. Completarlo aquí una vez y cancelar el duplicado.
+  const control=e.target.closest('button')
+  if(control&&Math.hypot(dx,dy)<9&&e.cancelable){
+   e.preventDefault();control.focus({preventScroll:true});control.click();return
+  }
+  if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy)){
+   if(e.cancelable)e.preventDefault()
+   cambiarPasaje(dx<0?1:-1)
+  }
+ }
+ cambiarPasaje(0)
+}
 function abrir(o,b,reproducir=true){
  if(!o)return
  if(cajon.open)cajon.close()
@@ -307,6 +368,7 @@ function abrir(o,b,reproducir=true){
  silencio();target=pos;O=o;vistas.add(P.ruta);save('puno.visita.1',[...vistas]);url(P.ruta+'?pieza='+o.id)
  const r=(espacio?.activa?b:b?.querySelector('.pieza'))?.getBoundingClientRect()
  $('rotulo').hidden=true;sala.inert=true;body.dataset.vista='pieza';detalle.hidden=false
+ detalle.scrollTop=0;colocarHistoria(o)
  const caja=$('foco')
  caja.innerHTML='<button id="ampliar" aria-label="Ampliar fotografía">'+obra(o,true)+'</button>'
  $('ampliar').onclick=()=>mostrarFoto(o)

@@ -1,6 +1,7 @@
 import {apoyo} from './apoyo.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js'
 import {tallerPiezas} from './orfebreria.js'
@@ -88,8 +89,28 @@ export async function estudio(p,box,vigente,cerca=false,recordar=null,quiet=()=>
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.992
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
  }
- const factor=3.9/size.length(),dim=size.multiplyScalar(factor)
+ const factor=3.9/size.length(),dim=size.clone().multiplyScalar(factor)
  pieza.scale.setScalar(factor);scene.add(pieza);pieza.updateMatrixWorld(true)
+ // En la ficha, la maqueta se apoya en una base de piedra y bronce.
+ // Se añade solamente al clon de esta vista para mantener libre el visor ampliado.
+ const conBase=cerca&&['arco','catedral','lemos'].includes(n)
+ const partes=[]
+ if(conBase){
+  const recurso='arte/estuco.jpg'
+  if(!mapas.has(recurso)){
+   const t=new T.TextureLoader().load(ASSETS[recurso],actualizar)
+   t.colorSpace=T.SRGBColorSpace;mapas.set(recurso,t)
+  }
+  const piedra=new T.MeshStandardMaterial({map:mapas.get(recurso),color:0xd39871,roughness:.85})
+  const bronce=new T.MeshStandardMaterial({color:0xe5ac58,roughness:.3,metalness:.72})
+  const largo=Math.max(size.x,size.z),y=-size.y/2-(n==='catedral'?.34:0)
+  for(const [m,w,espesor,bajo] of [[piedra,.088,.034,0],[bronce,.073,.009,.034],[piedra,.053,.060,.043],[piedra,.089,.022,.103]]){
+   const geo=new RoundedBoxGeometry(size.x+w*largo,espesor*largo,size.z+w*largo,2,.005*largo)
+   const nivel=add(pieza,geo,m,0,y-(bajo+espesor/2)*largo,0)
+   nivel.receiveShadow=true;partes.push(nivel)
+  }
+  pieza.updateMatrixWorld(true)
+ }
  const sun=new T.DirectionalLight(0xfff3e7,n==='balsa'?1.765:n==='isla_uros'?1.96:2.17)
  sun.position.set(-5.2,7.2,3.9);sun.castShadow=true
  sun.shadow.mapSize.set(1024,1024)
@@ -107,11 +128,12 @@ export async function estudio(p,box,vigente,cerca=false,recordar=null,quiet=()=>
  const canvas=renderer.domElement
  box.replaceChildren(canvas)
  const ctrl=new OrbitControls(camera,canvas)
+ if(conBase)ctrl.maxPolarAngle=Math.PI*.495
  ctrl.enablePan=false;ctrl.rotateSpeed=.57;ctrl.minDistance=2.04;ctrl.maxDistance=70
  // Zoom óptico. La cámara nunca atraviesa los muros en un acercamiento.
  ctrl.enableZoom=false
  // Centrar el frente visible del disco, no el punto medio entre fondo y mirador.
- const V=T.Vector3,origen=new V(0,n==='isla_uros'?-.39*dim.y:n==='lemos'?-.09*dim.y:0,0),Y=new V(0,1,0)
+ const V=T.Vector3,origen=new V(0,conBase?-.095*Math.max(dim.x,dim.z):n==='isla_uros'?-.39*dim.y:n==='lemos'?-.09*dim.y:0,0),Y=new V(0,1,0)
  let ticket=0,vuelo=0,inicio,selector=null
  const render=()=>{if(!ticket&&activo)ticket=requestAnimationFrame(()=>{ticket=0;if(activo&&vigente())renderer.render(scene,camera)})}
  const quitar=observar(render)
@@ -232,6 +254,8 @@ export async function estudio(p,box,vigente,cerca=false,recordar=null,quiet=()=>
   activo=false;detener();cancelAnimationFrame(ticket);quitar();window.removeEventListener('resize',resize)
   canvas.removeEventListener('wheel',rueda)
   for(const tipo of ['touchstart','touchmove','touchend','touchcancel'])canvas.removeEventListener(tipo,pinza)
+  for(const m of partes)m.geometry.dispose()
+  for(const m of new Set(partes.map(p=>p.material)))m.dispose()
   ctrl.dispose();sun.shadow.dispose();renderer.renderLists.dispose()
  }}
 }

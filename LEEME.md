@@ -4,7 +4,7 @@
 Ingeniería de Sistemas · Universidad Nacional del Altiplano de Puno  
 Docente [ALDO HERNÁN ZANABRIA GÁLVEZ](https://orcid.org/0000-0003-3314-8768)
 
-Para ejecutar el museo basta con abrir **index.html**. Si vas a usar el celular, sigue **00-EMPEZAR.txt**. Para ensayar la sustentación consulta **PRESENTACION.md**. Las fuentes de cada ficha y los créditos de las imágenes figuran en **CREDITOS.md**.
+Extrae todo el proyecto y abre **index.html**. En la descarga de GitHub, conserva **offline/** al lado de este archivo. Si vas a usar el celular, sigue **00-EMPEZAR.txt**. Para ensayar la sustentación consulta **PRESENTACION.md**. Las fuentes de cada ficha y los créditos de las imágenes figuran en **CREDITOS.md**.
 
 ## Lago 1.2 · Arquitectura y lago
 
@@ -99,7 +99,7 @@ npm run build
 npm test
 ```
 
-La compilación sustituye `index.html` y `red.html`. La primera página incrusta los recursos para funcionar por sí sola. La segunda se sirve desde Node y solicita los archivos a medida que se usan. Las dependencias de desarrollo se excluyeron del ZIP. Si cambias fotos conservando el nombre, fuerza la recarga con Ctrl+Mayús+R.
+El comando `npm run build -- --github` genera la distribución de GitHub con los recursos locales de **offline/**. La compilación normal con `npm run build` sustituye `index.html` y `red.html`. La primera página incrusta los recursos para funcionar por sí sola. La segunda se sirve desde Node y solicita los archivos a medida que se usan. Las dependencias de desarrollo se excluyeron del ZIP. Si cambias fotos conservando el nombre, fuerza la recarga con Ctrl+Mayús+R.
 
 El comando opcional `npm run modelos` genera candidatos de chullpa y balsa en **taller3d/salida/**. La Catedral está protegida. Si deseas adoptar un candidato, respalda la versión vigente y copia manualmente el elegido a **modelos/**. Después ejecuta `npm run verificar3d`, vuelve a compilar y usa `npm test`. El test de integridad detecta cambios en la Catedral. Su generador histórico se ha mantenido aparte del flujo normal. Una nueva parada también debe incorporarse a la tabla de rutas de `servidor.cjs` y al control de cantidades en `comprobar.cjs`.
 

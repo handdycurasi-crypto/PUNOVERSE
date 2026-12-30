@@ -115,3 +115,13 @@ El autor del proyecto aportó tres paquetes de modelado. Según los informes que
 - **Islas de los Uros.** [Referencias de la isla](referencias/isla_uros.txt). La distribución de las viviendas, el mirador, los caminos, el contorno y la posición de la embarcación son interpretativos. La embarcación pintada forma parte de la escena. La balsa de estudio conserva el diseño de totora natural de Lago 1.1.
 
 Las copias web se procesaron con glTF Transform 4.2.1 y Sharp 0.35.6. Se verificaron con glTF Validator. Los archivos de desarrollo de estas herramientas se mantienen fuera de la aplicación. Las vistas de GUÍA y las capturas de pruebas proceden de la aplicación local. Se mantienen las atribuciones del material representado.
+
+## Pedestales de historia de Arquitectura
+
+Textos educativos redactados a partir de las fichas oficiales ya citadas. Las fotografías actuales ilustran los lugares descritos. Las fechas de la narración corresponden a la historia del edificio.
+
+- [Basílica Menor de la Catedral de Puno · MINCETUR, ficha 408](https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=408). Plaza Mayor, sirena del charango y retablo en f6, f9 y f8.
+- [Arco Deustua · MINCETUR, ficha 954](https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=954). Frente, calle y reverso en f15, f14 y f16.
+- [Balcón del Conde de Lemos · PROMPERÚ](https://www.ytuqueplanes.com/destinos/puno/ciudad-de-puno/balcon-del-conde-de-lemos). Esquina y calle en f17 y f5. El tercer pasaje amplía la carpintería de f17.
+
+Cada foto enlaza al visor con autoría, licencia y fuente de la imagen completa. Los encuadres de la ficha se aplican durante la visualización.

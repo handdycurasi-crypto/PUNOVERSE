@@ -15,7 +15,21 @@
  <div id="pies"><div id="lugar"></div><div id="instruccion"></div><div id="avance"></div></div>
 </main>
 <div id="cabecera"><div id="borde"></div><button id="marca" aria-label="Punoverse, volver al inicio"><svg viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 7V2h8v5h6v5h5v5h6v9h-6v5h-5v4H16v-4h-5v-5H5v-9h6v-5h5V7Z"/><path d="M5 41l10-2 11 2 11-2 10 2M11 46l6-1 9 1 9-1 6 1M15 24l5-6 9 9 4-6 5 6H14Z"/><circle cx="28" cy="14" r="3"/></svg>PUNOVERSE</button><div id="herramientas"><button id="agua"></button><button id="sonido"></button><button id="menu"></button></div></div>
-<section id="detalle" aria-label="Detalle de la pieza" hidden><div id="foco"></div><button id="anterior"></button><button id="siguiente"></button>
+<section id="detalle" aria-label="Detalle de la pieza" hidden><div id="foco"></div>
+<aside id="historia" hidden aria-label="Historia de la arquitectura" aria-roledescription="carrusel">
+ <div class="piedra">
+  <button id="imagenHistoria"><img id="documentoHistoria" alt="" draggable="false"><span id="pieHistoria"></span><i aria-hidden="true"></i></button>
+  <div class="grabado" aria-live="polite" aria-atomic="true">
+   <div class="epigrafe"><span>Historia</span><span id="epoca"></span></div>
+   <h3 id="tituloHistoria"></h3><p id="textoHistoria"></p>
+  </div>
+  <div class="pasajes"><a id="fuenteHistoria" target="_blank" rel="noopener noreferrer"></a>
+   <button id="historiaAnterior" aria-label="Historia anterior"></button>
+   <span id="numeroHistoria"></span>
+   <button id="historiaSiguiente" aria-label="Historia siguiente"></button>
+  </div>
+ </div>
+</aside><button id="anterior"></button><button id="siguiente"></button>
 <div id="pieFicha"><div id="datos"></div><div id="centro"></div><button id="info"></button></div>
 </section>
 <dialog id="cajon"><div class="fila"><span class="small" id="etiqueta"></span><button class="cerrar" id="fin"></button></div><div id="interior"></div></dialog>
