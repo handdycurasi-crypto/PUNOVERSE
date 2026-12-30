@@ -19,9 +19,13 @@
 <aside id="historia" hidden aria-label="Historia de la arquitectura" aria-roledescription="carrusel">
  <div class="piedra">
   <button id="imagenHistoria"><img id="documentoHistoria" alt="" draggable="false"><span id="pieHistoria"></span><i aria-hidden="true"></i></button>
-  <div class="grabado" aria-live="polite" aria-atomic="true">
-   <div class="epigrafe"><span>Historia</span><span id="epoca"></span></div>
-   <h3 id="tituloHistoria"></h3><p id="textoHistoria"></p>
+  <div class="grabado">
+   <div class="epigrafe"><span>Historia</span><span id="epoca"></span>
+    <button id="leerHistoria" type="button" aria-label="Escuchar historia con Ana María">Escuchar</button>
+   </div>
+   <div aria-live="polite" aria-atomic="true">
+    <h3 id="tituloHistoria"></h3><p id="textoHistoria"></p>
+   </div>
   </div>
   <div class="pasajes"><a id="fuenteHistoria" target="_blank" rel="noopener noreferrer"></a>
    <button id="historiaAnterior" aria-label="Historia anterior"></button>

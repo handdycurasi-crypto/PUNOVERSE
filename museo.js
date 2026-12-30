@@ -1,4 +1,4 @@
-import {historias} from './historias.js'
+import {historias,pistaHistoria} from './historias.js'
 import {detalles,correspondencias} from './encuadres.js'
 import relatos from './relatos.json'
 import {salas,paradas,piezas,origen,guias,puntos as acercamientos} from './contenido.js'
@@ -15,6 +15,7 @@ import {estudio} from './estudio.js'
 const $=id=>document.getElementById(id), body=document.body, root=document.documentElement
 const {inicio,sala,escenario,pared,obras,umbral,detalle,cajon,interior,visor,ventana}=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]))
 const ico={
+ stop:'M5 5H19V19H5Z',
  menu:'M3 8H21M3 15H21',volver:'M20 12H4m7-7-7 7 7 7',ir:'M4 12H20m-7-7 7 7-7 7',x:'M5 5L19 19M5 19L19 5',
  sonido:'M3 10v5m4-9v12m5-15v18m5-15v12m4-8v5',mute:'M4 10v4m4-8v12m4-14v16m4-10 6 6m0-6-6 6',play:'M6 4L20 12 6 20Z',pause:'M8 5V19M16 5V19',
  drag:'M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 6v12',info:'M12 5V19M5 12H19',minus:'M5 12h14',
@@ -34,6 +35,7 @@ let quiet=lee('museo.pausa',match.matches),cc=lee('museo.cc',false),timer,slide=
 const poses=new Map()
 let retorno=null
 let vozEnVisor=false,regresando=false,voz=false,narra=null,speaking=null,vozId=0,lastTip,gesto,clickLibre=true,lista=[]
+let leyendoHistoria=false
 const mobile=()=>innerWidth/innerHeight<.94
 function aviso(t){clearTimeout(timer);$('aviso').textContent=t;$('aviso').hidden=false;timer=setTimeout(()=>$('aviso').hidden=true,2700)}
 const aire=atmosfera(escenario,pared,asset)
@@ -56,9 +58,14 @@ function header(){
 }
 function audioUI(){
  ambiente.voces(!!speaking)
- const titulo=voz?'Desactivar audioguía':'Activar audioguía'
- boton('sonido',icon(voz?'sonido':'mute'),()=>{voz=!voz;audioUI();if(!voz){silencio();return}if(P)guiar();else hablar('Hola, soy Ana María. Te invito a recorrer Puno conmigo. Elige una sala y, cuando algo te llame la atención, acércate con un clic.','inicio.mp3')},titulo)
- $('sonido').setAttribute('aria-pressed',String(voz));$('sonido').title=titulo;$('sonido').className=voz?'on':''
+ const activa=voz||leyendoHistoria,titulo=activa?'Desactivar audioguía':'Activar audioguía'
+ boton('sonido',icon(activa?'sonido':'mute'),()=>{voz=!activa;if(!voz){silencio();return}if(P)guiar();else hablar('Hola, soy Ana María. Te invito a recorrer Puno conmigo. Elige una sala y, cuando algo te llame la atención, acércate con un clic.','inicio.mp3')},titulo)
+ $('sonido').setAttribute('aria-pressed',String(activa));$('sonido').title=titulo;$('sonido').className=activa?'on':''
+ const leer=$('leerHistoria')
+ leer.innerHTML=icon(leyendoHistoria?'stop':'play')+(leyendoHistoria?'Detener':'Escuchar')
+ leer.setAttribute('aria-label',leyendoHistoria?'Detener lectura de Ana María':'Escuchar historia con Ana María')
+ leer.setAttribute('aria-pressed',String(leyendoHistoria))
+ leer.title=leer.getAttribute('aria-label')
  if($('ana'))$('ana').innerHTML='<img src="'+asset('ana-maria.webp')+'" alt="">'+(speaking?'Detener voz':'Ana María')+icon(speaking?'pause':'play')
  const control=$('guiaVisor')
  if(control){
@@ -77,22 +84,24 @@ function subtitulo(texto,forzar=false){
 function silencio(){
  ++vozId
  if(narra){narra.onended=narra.onerror=null;narra.pause();narra=null}
- speaking=null;subtitulo('');audioUI()
+ speaking=null;leyendoHistoria=false;subtitulo('');audioUI()
 }
 // Una grabación local por pieza. Al cambiar de objeto se descartan las
 // respuestas tardías de la reproducción anterior, incluso si la red va lenta.
-function hablar(texto,file){
+function hablar(texto,file,esHistoria=false){
  silencio()
  const id=vozId,src=asset(file)
  vozEnVisor=visor.open
  function fallo(){
   if(id!==vozId)return
   silencio()
+  if(esHistoria){aviso('No se pudo reproducir la historia. Toca el texto para volver a intentarlo.');return}
   const turno=vozId
   subtitulo('Audio no disponible. '+texto,true)
   setTimeout(()=>{if(turno===vozId)subtitulo('')},Math.max(8000,texto.length*65))
  }
  if(!src){fallo();return}
+ leyendoHistoria=esHistoria
  speaking=texto;subtitulo(texto);audioUI()
  narra=new Audio(src)
  narra.onended=()=>{if(id===vozId)silencio()}
@@ -105,7 +114,11 @@ function guiar(o=O||P){
  if(o.principal)hablar(guias[o.slug],baseAudio(o)+'-resumen.mp3')
  else hablar(relatos[o.id],o.id+'.mp3')
 }
-function toggleGuia(){if(speaking){silencio();return}voz=true;guiar()}
+function toggleGuia(){
+ if(speaking){silencio();return}
+ if(!$('historia').hidden){$('leerHistoria').click();return}
+ voz=true;guiar()
+}
 function url(hash=''){try{history.replaceState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''))}catch{}}
 function clean(){
  cerrar360()
@@ -299,11 +312,24 @@ function colocarHistoria(o){
  if(!lista)return
  let indice=0,origenGesto=null
  const foto=$('imagenHistoria'),imagen=$('documentoHistoria')
- const fuente=$('fuenteHistoria')
+ const fuente=$('fuenteHistoria'),leer=$('leerHistoria'),grabado=el.querySelector('.grabado')
+ // La lectura puntual funciona también cuando la audioguía automática está apagada.
+ leer.onclick=()=>{
+  if(leyendoHistoria){silencio();return}
+  const h=lista[indice]
+  hablar(h.titulo+'. '+h.epoca+'. '+h.texto,pistaHistoria(o.slug,indice),true)
+ }
+ grabado.onclick=e=>{
+  if(e.composedPath().includes(leer))return
+  // Permitir seleccionar y copiar el relato al arrastrar el ratón.
+  if(e.detail===1&&getSelection()?.toString())return
+  leer.click()
+ }
  fuente.href=o.url;fuente.textContent=o.fuente+' ↗'
  fuente.setAttribute('aria-label','Fuente histórica de '+o.titulo+' en '+o.fuente+' (nueva pestaña)')
  foto.querySelector('i').innerHTML=icon('full')
  const cambiarPasaje=paso=>{
+  if(paso&&speaking)silencio()
   indice=(indice+paso+lista.length)%lista.length
   const h=lista[indice]
   $('epoca').textContent=h.epoca
@@ -316,8 +342,8 @@ function colocarHistoria(o){
   imagen.style.transform='scale('+(h.aumento||1)+')'
   foto.setAttribute('aria-label','Ampliar foto · '+h.pie)
   foto.title=h.pie+' · '+fotos[h.foto].by+' · '+fotos[h.foto].lic
-  el.querySelector('.grabado').scrollTop=0
-  if(paso&&!quiet)for(const pieza of [imagen,el.querySelector('.grabado')]){
+  grabado.scrollTop=0
+  if(paso&&!quiet)for(const pieza of [imagen,grabado]){
    pieza.getAnimations().forEach(a=>a.cancel())
    pieza.animate([{opacity:.4},{opacity:1}],{duration:250,easing:'ease-out'})
   }
@@ -340,7 +366,7 @@ function colocarHistoria(o){
   origenGesto=null
   // Un toque inmediatamente después de un deslizamiento puede perder el clic
   // sintético en el móvil. Completarlo aquí una vez y cancelar el duplicado.
-  const control=e.target.closest('button')
+  const control=e.target.closest('button')||(grabado.contains(e.target)&&leer)
   if(control&&Math.hypot(dx,dy)<9&&e.cancelable){
    e.preventDefault();control.focus({preventScroll:true});control.click();return
   }

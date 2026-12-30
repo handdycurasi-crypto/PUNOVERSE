@@ -1,5 +1,7 @@
 // Las fotografías se identifican por su número en fotografias.json.
 // "zona" enlaza un acercamiento del visor. La referencia histórica es la de la parada.
+// Cada pasaje tiene su propia grabación de Ana María, distinta del resumen de la parada.
+export const pistaHistoria=(slug,indice)=>'historia-'+slug+'-'+String(indice+1).padStart(2,'0')+'.mp3'
 export const historias={
  catedral:[
   {epoca:'Hacia 1669',titulo:'El templo de la plaza',foto:6,posicion:'50% 37%',pie:'La Catedral desde la Plaza Mayor',

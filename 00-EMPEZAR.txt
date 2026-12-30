@@ -10,6 +10,11 @@ Abre GUIA.html para ir directamente
 al Arco, al Balcón o a las islas de los Uros y ver las comparaciones.
 Para recorrer las cinco salas desde el inicio, abre index.html.
 
+En Arquitectura abre la Catedral, el Arco o el Balcón. Toca «Historia»,
+el título, el párrafo o «Escuchar» y Ana María leerá ese pasaje.
+Toca de nuevo para detenerla. Usa las flechas para cambiar de historia.
+Las nueve lecturas funcionan sin internet.
+
 
 PARA PRESENTAR EN TU LAPTOP
 
@@ -123,7 +128,7 @@ Volver a la sala     Recupera la vista del recorrido.
 En Preferencias prueba 15 % para una visita lenta o 30 % para una habitual.
 Activa «Reducir movimiento» si usas un proyector lento. El giro de maquetas
 requiere WebGL 2. Las fotos se pueden recorrer aunque falle el visor 3D.
-La audioguía incluye 47 grabaciones locales con la misma voz sintética
+La audioguía incluye 56 grabaciones locales con la misma voz sintética
 de Ana María. El sonido del agua tiene un control independiente.
 
 Para ensayar, abre PRESENTACION.md. Para editar, consulta LEEME.md.

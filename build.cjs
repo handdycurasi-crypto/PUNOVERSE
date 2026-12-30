@@ -22,7 +22,7 @@ for(const standalone of [false,true]){
   const modelos=Object.keys(assets).filter(k=>k.startsWith('modelos/'))
   for(let i=0;i<modelos.length;i+=5)escribir('modelos-'+(i/5+1),modelos.slice(i,i+5))
   // Agrupar por formato conserva los demás archivos cuando cambia una fotografía.
-  for(const [grupo,patron] of [['audio',/\.mp3$/],['fotos',/\.webp$/],['materiales',/\.(jpg|hdr)$/]]){
+  for(const [grupo,patron] of [['historias',/^arte\/historia-.*\.mp3$/],['audio',/\.mp3$/],['fotos',/\.webp$/],['materiales',/\.(jpg|hdr)$/]]){
    let lote=[],peso=0,numero=1
    for(const k of Object.keys(assets).filter(k=>patron.test(k))){
     if(lote.length&&peso+assets[k].length>10500000){

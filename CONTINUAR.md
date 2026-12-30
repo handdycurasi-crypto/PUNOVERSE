@@ -6,7 +6,7 @@ Esta carpeta contiene el museo completo. Abre **index.html** para visitar las ci
 
 ## Estado de la entrega
 
-- Se conservan 5 salas, 9 paradas, 42 fichas, 28 fotografías, 26 acercamientos fotográficos, 47 pistas narradas y 18 recorridos externos. Hay 20 fichas con visor y 21 vistas de maqueta porque una ficha contiene dos estudios independientes. Los 14 enfoques anteriores siguen disponibles y se añadieron 3 a la isla.
+- Se conservan 5 salas, 9 paradas, 42 fichas, 28 fotografías, 26 acercamientos fotográficos, 56 pistas narradas, incluidas nueve lecturas de los pedestales de Arquitectura, y 18 recorridos externos. Hay 20 fichas con visor y 21 vistas de maqueta porque una ficha contiene dos estudios independientes. Los 14 enfoques anteriores siguen disponibles y se añadieron 3 a la isla.
 - Las fichas arquitectura-06 y arquitectura-07 usan los GLB del Arco y del Balcón. En el Arco se representan parcialmente las galerías laterales. La maqueta del Balcón es un corte de las dos fachadas. El código histórico sigue disponible como referencia.
 - La ficha lago-01 abre la isla sobre un pedestal circular. La planta es interpretativa. El visor permite volver a la balsa natural de estudio sin perder la vista anterior. La isla conserva sus cinco grupos y una sola superficie de agua. La animación ambiental permanece en la sala. La embarcación del modelo queda fija.
 - El visor reduce la resolución durante el arrastre en superficies grandes y recupera el detalle al soltar. El modo ligero mantiene el recorrido fotográfico. El historial, los favoritos y las preferencias se guardan en el navegador del visitante.

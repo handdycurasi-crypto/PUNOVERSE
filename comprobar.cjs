@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(f,'utf8')
 async function comprobar(){
  const {salas,paradas,piezas,puntos,guias}=await import('./contenido.js')
  const {detalles,correspondencias}=await import('./encuadres.js')
- const {historias}=await import('./historias.js')
+ const {historias,pistaHistoria}=await import('./historias.js')
  const edificios=paradas.filter(p=>p.sala.id==='arquitectura')
  assert.deepEqual(Object.keys(historias).sort(),edificios.map(p=>p.slug).sort())
  const conservar=require('node:crypto').createHash('sha256').update(fs.readFileSync('modelos/catedral.glb')).digest('hex')
@@ -50,21 +50,27 @@ async function comprobar(){
  // En la descarga de GitHub el índice carga partes locales. La compilación autónoma las incrusta.
  const partes=Array.from(indice.matchAll(/<script src="(offline\/[a-z0-9-]+\.js)"><\/script>/g),m=>read(m[1]))
  const local=[indice,...partes].join('\n')
+ const narraciones=new Set()
  for(const p of edificios){
   const lista=historias[p.slug]
   assert.equal(lista.length,3,p.titulo)
   assert(new Set(lista.map(h=>h.foto)).size>=2)
-  for(const h of lista){
+  for(const [indicePasaje,h] of lista.entries()){
+   const archivo='arte/'+pistaHistoria(p.slug,indicePasaje)
+   const grabacion=fs.readFileSync(archivo)
+   assert(grabacion.length>45000&&pagina.includes(archivo)&&local.includes(archivo),archivo)
+   narraciones.add(require('node:crypto').createHash('sha256').update(grabacion).digest('hex'))
    assert(h.epoca&&h.titulo&&h.texto.length>90&&h.pie)
    assert(p.fotos.includes(h.foto)&&fotos[h.foto]?.by)
    if(h.zona)assert(puntos[h.foto]?.some(([nombre])=>nombre===h.zona))
    for(const html of [pagina,indice]){
-    assert(html.includes('id="historia"')&&html.includes('id="imagenHistoria"'))
+    assert(html.includes('id="historia"')&&html.includes('id="imagenHistoria"')&&html.includes('id="leerHistoria"'))
     assert(html.includes(h.titulo.replace(/[^\x00-\x7f]/g,c=>'\\x'+c.charCodeAt(0).toString(16).toUpperCase()))||html.includes(h.titulo),h.titulo)
    }
   }
  }
- console.log('Correcto · 3 pedestales, 9 pasajes de historia y sus fotografías.')
+ assert.equal(narraciones.size,9,'Cada pasaje necesita una lectura diferente')
+ console.log('Correcto · 3 pedestales, 9 pasajes ilustrados y 9 lecturas de Ana María.')
  const qr=require('./servidor.cjs').panel(['192.168.2.33'],5188)
  const tours=Object.entries(require('./visitas.cjs'))
  assert.equal(tours.length,18)
