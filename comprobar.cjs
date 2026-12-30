@@ -61,6 +61,7 @@ async function comprobar(){
    assert(grabacion.length>45000&&pagina.includes(archivo)&&local.includes(archivo),archivo)
    narraciones.add(require('node:crypto').createHash('sha256').update(grabacion).digest('hex'))
    assert(h.epoca&&h.titulo&&h.texto.length>90&&h.pie)
+   assert(Number.isFinite(h.duracion)&&h.duracion>0,h.titulo)
    assert(p.fotos.includes(h.foto)&&fotos[h.foto]?.by)
    if(h.zona)assert(puntos[h.foto]?.some(([nombre])=>nombre===h.zona))
    for(const html of [pagina,indice]){
@@ -71,6 +72,9 @@ async function comprobar(){
  }
  assert.equal(narraciones.size,9,'Cada pasaje necesita una lectura diferente')
  console.log('Correcto · 3 pedestales, 9 pasajes ilustrados y 9 lecturas de Ana María.')
+ const {comprobarLectura}=await import('./prueba-lectura.js')
+ await comprobarLectura()
+ console.log('Correcto · inicio automático, sincronización, pausa, cierre y avance sin sonido.')
  const qr=require('./servidor.cjs').panel(['192.168.2.33'],5188)
  const tours=Object.entries(require('./visitas.cjs'))
  assert.equal(tours.length,18)

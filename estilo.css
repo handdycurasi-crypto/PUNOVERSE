@@ -477,9 +477,10 @@ progress{width:100%;height:6px;accent-color:#955132}
 .epigrafe{display:flex;align-items:center;gap:10px;font-size:clamp(11px,.86vw,15px);font-weight:650;letter-spacing:.105em;text-transform:uppercase;color:#6c3318}
 .epigrafe::before{content:'';width:12px;height:12px;background:#844728;clip-path:polygon(33% 0,67% 0,67% 16%,84% 16%,84% 33%,100% 33%,100% 67%,84% 67%,84% 84%,67% 84%,67% 100%,33% 100%,33% 84%,16% 84%,16% 67%,0 67%,0 33%,16% 33%,16% 16%,33% 16%)}
 #epoca{border-left:1px solid #99563396;padding-left:11px}
-#leerHistoria{margin-left:auto;flex:none;gap:4px;padding:4px 9px 4px 7px;border:1px solid #6c33188c;border-radius:30px;font:560 clamp(12px,.9vw,15px)/1.15 Outfit,sans-serif;letter-spacing:0;text-transform:none;background:#fff5d844;color:#55270f}
-#leerHistoria svg{width:13px;height:13px;fill:currentColor;stroke-width:1}
-.grabado:hover #leerHistoria,#leerHistoria:focus-visible,#leerHistoria[aria-pressed=true]{background:#62311a;color:#fff5de}
+#leerHistoria{margin-left:auto;flex:none;position:relative;width:31px;height:31px;border-radius:50%;background:#fff5d844;color:#55270f}
+#leerHistoria::before{content:'';position:absolute;inset:0;border-radius:inherit;background:conic-gradient(#713517 var(--avance,0deg),#71351740 0);mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
+#leerHistoria svg{width:15px;height:15px;stroke-width:2.7}
+.grabado:hover #leerHistoria,#leerHistoria:focus-visible{background:#683b22;color:#fff5de}
 #leerHistoria:focus-visible{outline:2px solid #55270f;outline-offset:2px}
 @container(max-width:365px){
  #historia .epigrafe{gap:6px;letter-spacing:.055em;font-size:10.5px}
@@ -488,7 +489,6 @@ progress{width:100%;height:6px;accent-color:#955132}
 }
 @container(max-width:280px){
  #historia .epigrafe{font-size:10px;letter-spacing:.025em}
- #leerHistoria{padding-inline:5px}
 }
 #tituloHistoria{font:540 clamp(22px,1.96vw,35px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:.31em 0 .35em;color:#351b10}
 #textoHistoria{font-size:clamp(15px,1.2vw,21px);line-height:1.4;font-weight:410}
